@@ -23,7 +23,7 @@ const WhatsAppButton = () => {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={t('cta.whatsapp')}
-      className="fixed bottom-20 md:bottom-8 right-4 md:right-8 z-40 group focus:outline-none"
+      className="hidden md:block fixed bottom-8 right-8 z-40 group focus:outline-none"
     >
       <span className="relative flex h-[3.75rem] w-[3.75rem] items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_4px_14px_rgba(37,211,102,0.45)] transition-all duration-300 hover:scale-105 hover:bg-[#20BD5A] hover:shadow-[0_6px_20px_rgba(37,211,102,0.55)] focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2">
         <WhatsAppIcon />

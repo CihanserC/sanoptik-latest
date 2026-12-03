@@ -1,6 +1,7 @@
 import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { howItWorksSteps } from '../data/services';
+import { buildQuickWhatsAppUrl } from '../utils/whatsapp';
 
 const HowItWorks = () => {
   const { t, isEn } = useLanguage();
@@ -11,7 +12,7 @@ const HowItWorks = () => {
         <h2 className="text-3xl font-bold text-center text-emerald-800 mb-12">
           {t('section.howItWorks')}
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
           {howItWorksSteps.map((step) => (
             <div key={step.step} className="relative text-center">
               <div className="w-12 h-12 bg-emerald-600 text-white rounded-full flex items-center justify-center text-lg font-bold mx-auto mb-4">
@@ -25,6 +26,16 @@ const HowItWorks = () => {
               </p>
             </div>
           ))}
+        </div>
+        <div className="mt-10 flex justify-center">
+          <a
+            href={buildQuickWhatsAppUrl(isEn)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center min-h-[3rem] px-6 rounded-full bg-emerald-800 text-white font-semibold hover:bg-emerald-900 transition-colors"
+          >
+            {t('cta.requestOnWhatsapp')}
+          </a>
         </div>
       </div>
     </section>

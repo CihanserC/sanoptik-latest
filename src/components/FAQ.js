@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ChevronDown, HelpCircle } from 'lucide-react';
+import SeeAllLink from './SeeAllLink';
+import { ChevronDown } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { faqItems } from '../data/faq';
 
@@ -42,17 +42,7 @@ const FAQ = ({ limit, showTitle = true }) => {
             );
           })}
         </div>
-        {limit && (
-          <div className="text-center mt-8">
-            <Link
-              to="/sss"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-emerald-600 text-white rounded-full hover:bg-emerald-700 transition-colors font-medium"
-            >
-              <HelpCircle className="w-4 h-4" />
-              {t('cta.allQuestions')}
-            </Link>
-          </div>
-        )}
+        {limit && <SeeAllLink to="/sss">{t('cta.allQuestions')}</SeeAllLink>}
       </div>
     </section>
   );

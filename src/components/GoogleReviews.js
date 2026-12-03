@@ -24,7 +24,7 @@ const GoogleReviews = ({ variant = 'dark', showTitle = true }) => {
   return (
     <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
       <div className="flex items-start gap-4 max-w-[46ch]">
-        <span className="mt-1 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white">
+        <span className="mt-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white">
           <GoogleLogo />
         </span>
         <div>

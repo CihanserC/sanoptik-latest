@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Calendar, BookOpen, Newspaper } from 'lucide-react';
+import { BookOpen } from 'lucide-react';
+import SeeAllLink from './SeeAllLink';
 import { useLanguage } from '../context/LanguageContext';
 import { blogPosts } from '../data/blog';
 
@@ -19,17 +20,7 @@ const BlogPreview = ({ limit = 3 }) => {
             <article key={post.slug} className="bg-white/90 backdrop-blur-sm rounded-2xl shadow-sm border border-emerald-100/60 overflow-hidden hover:shadow-md transition-shadow">
               <div className="h-2 bg-gradient-to-r from-emerald-500 to-emerald-700" />
               <div className="p-6">
-                <div className="flex items-center gap-2 text-xs text-gray-500 mb-3">
-                  <Calendar className="w-3.5 h-3.5" />
-                  <time dateTime={post.date}>
-                    {new Date(post.date).toLocaleDateString(isEn ? 'en-US' : 'tr-TR', {
-                      year: 'numeric',
-                      month: 'long',
-                      day: 'numeric',
-                    })}
-                  </time>
-                  <span>· {post.readTime}</span>
-                </div>
+                <p className="text-sm text-gray-600 mb-3">{post.readTime}</p>
                 <h3 className="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
                   {isEn ? post.titleEn : post.title}
                 </h3>
@@ -47,15 +38,7 @@ const BlogPreview = ({ limit = 3 }) => {
             </article>
           ))}
         </div>
-        <div className="text-center mt-8">
-          <Link
-            to="/blog"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-emerald-600 text-white rounded-full hover:bg-emerald-700 transition-colors font-medium"
-          >
-            <Newspaper className="w-4 h-4" />
-            {t('cta.allPosts')}
-          </Link>
-        </div>
+        <SeeAllLink to="/blog">{t('cta.allPosts')}</SeeAllLink>
       </div>
     </section>
   );

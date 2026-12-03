@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import SeeAllLink from './SeeAllLink';
 import { AnimatePresence, motion } from 'framer-motion';
-import { X, Store } from 'lucide-react';
+import { X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 const importAll = (r) => {
@@ -109,17 +109,7 @@ const GalleryGrid = ({ limit, showTitle = true }) => {
           ))}
         </div>
 
-        {limit && (
-          <div className="text-center mt-10">
-            <Link
-              to="/magazamiz"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-emerald-600 text-white rounded-full hover:bg-emerald-700 transition-colors font-medium"
-            >
-              <Store className="w-4 h-4" />
-              {t('store.visit')}
-            </Link>
-          </div>
-        )}
+        {limit && <SeeAllLink to="/magazamiz">{t('cta.allCollections')}</SeeAllLink>}
       </div>
 
       {lightbox && (

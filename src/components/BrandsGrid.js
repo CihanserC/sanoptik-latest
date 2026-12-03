@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { brands, featuredBrandSlugs } from '../data/brands';
+import SeeAllLink from './SeeAllLink';
 
 const BrandsGrid = ({ featuredOnly = false, showTitle = true }) => {
   const { t } = useLanguage();
@@ -47,16 +48,7 @@ const BrandsGrid = ({ featuredOnly = false, showTitle = true }) => {
         ))}
       </div>
 
-      {featuredOnly && (
-        <div className="text-center mt-10">
-          <Link
-            to="/markalar"
-            className="inline-flex items-center px-6 py-3 bg-white text-emerald-700 rounded-full hover:bg-emerald-50 transition-colors font-medium"
-          >
-            {t('cta.allBrands')}
-          </Link>
-        </div>
-      )}
+      {featuredOnly && <SeeAllLink to="/markalar" tone="dark">{t('cta.allBrands')}</SeeAllLink>}
     </section>
   );
 };

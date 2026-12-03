@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Eye, LayoutGrid } from 'lucide-react';
+import { Eye } from 'lucide-react';
+import SeeAllLink from './SeeAllLink';
 import { useLanguage } from '../context/LanguageContext';
 import { services } from '../data/services';
 
@@ -42,17 +43,7 @@ const ServicesGrid = ({ limit, showTitle = true }) => {
             );
           })}
         </div>
-        {limit && (
-          <div className="text-center mt-10">
-            <Link
-              to="/hizmetler"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-emerald-600 text-white rounded-full hover:bg-emerald-700 transition-colors font-medium"
-            >
-              <LayoutGrid className="w-4 h-4" />
-              {t('cta.allServices')}
-            </Link>
-          </div>
-        )}
+        {limit && <SeeAllLink to="/hizmetler">{t('cta.allServices')}</SeeAllLink>}
       </div>
     </section>
   );

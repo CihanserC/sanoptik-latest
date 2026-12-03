@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { SITE } from '../data/site';
+import { SITE, FOOTER_LINKS } from '../data/site';
 import { useLanguage } from '../context/LanguageContext';
 
 const Footer = () => {
@@ -80,9 +80,23 @@ const Footer = () => {
           <span className="text-xs text-white">
             &copy; {currentYear} SAN Optik. {t('footer.rights')}
           </span>
-          <Link to="/gizlilik" className="text-xs text-white hover:text-emerald-200 transition-colors">
-            {t('footer.privacy')}
-          </Link>
+          <nav className="flex flex-wrap items-center gap-x-5 gap-y-1" aria-label={isEn ? 'Footer' : 'Alt menü'}>
+            {FOOTER_LINKS.map((link) => (
+              <Link
+                key={link.path}
+                to={link.path}
+                className="inline-flex items-center min-h-[2.75rem] text-sm text-white hover:text-emerald-200 transition-colors"
+              >
+                {t(link.labelKey)}
+              </Link>
+            ))}
+            <Link
+              to="/gizlilik"
+              className="inline-flex items-center min-h-[2.75rem] text-sm text-white hover:text-emerald-200 transition-colors"
+            >
+              {t('footer.privacy')}
+            </Link>
+          </nav>
         </div>
       </div>
     </footer>

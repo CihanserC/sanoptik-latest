@@ -26,12 +26,15 @@ export const SITE = {
 };
 
 export const NAV_LINKS = [
-  { path: '/', labelKey: 'nav.home' },
   { path: '/hizmetler', labelKey: 'nav.services' },
   { path: '/markalar', labelKey: 'nav.brands' },
-  { path: '/magazamiz', labelKey: 'nav.store' },
   { path: '/hakkimizda', labelKey: 'nav.about' },
-  { path: '/blog', labelKey: 'nav.blog' },
   { path: '/sss', labelKey: 'nav.faq' },
   { path: '/iletisim', labelKey: 'nav.contact' },
+];
+
+export const FOOTER_LINKS = [
+  { path: '/magazamiz', labelKey: 'nav.store' },
+  { path: '/blog', labelKey: 'nav.blog' },
+  { path: '/randevu', labelKey: 'nav.appointment' },
 ];

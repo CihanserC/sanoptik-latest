@@ -2,7 +2,6 @@ import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Info, MapPin, Navigation } from 'lucide-react';
 import { motion } from 'framer-motion';
-import animationVideo2 from '../assets/animations/animation-2.mp4';
 import animationVideo3 from '../assets/animations/animation-3.mp4';
 import glassesImage from '../assets/Glasses2.png';
 import { useLanguage } from '../context/LanguageContext';
@@ -135,14 +134,6 @@ const HomePage = () => {
           </div>
         </div>
       </section>
-
-      {!prefersReducedMotion && (
-        <section className="relative bg-white w-full" aria-hidden="true">
-          <video autoPlay loop muted playsInline className="w-full h-auto object-contain">
-            <source src={animationVideo2} type="video/mp4" />
-          </video>
-        </section>
-      )}
 
       <ServicesGrid limit={6} />
       <div className="bg-emerald-500 py-12 px-4 sm:px-6 lg:px-20">
