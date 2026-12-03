@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Globe } from 'lucide-react';
-import logo from '../assets/logo.PNG';
+import logo from '../assets/logo.webp';
 import { NAV_LINKS } from '../data/site';
 import { useLanguage } from '../context/LanguageContext';
 

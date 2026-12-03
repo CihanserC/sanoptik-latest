@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { Info, MapPin, Navigation } from 'lucide-react';
 import { motion } from 'framer-motion';
 import animationVideo3 from '../assets/animations/animation-3.mp4';
-import glassesImage from '../assets/Glasses2.png';
+import glassesImage from '../assets/Glasses2.webp';
+import heroPoster from '../assets/hero-poster.webp';
 import { useLanguage } from '../context/LanguageContext';
 import { usePageTitle } from '../hooks/usePageTitle';
 import QuickInfoBar from '../components/QuickInfoBar';
@@ -50,13 +51,15 @@ const HomePage = () => {
             loop
             muted
             playsInline
+            poster={heroPoster}
+            preload="auto"
             className="absolute inset-0 w-full h-full object-cover z-0"
             aria-hidden="true"
           >
             <source src={animationVideo3} type="video/mp4" />
           </video>
         ) : (
-          <img src={glassesImage} alt="" className="absolute inset-0 w-full h-full object-cover z-0" aria-hidden="true" />
+          <img src={heroPoster} alt="" className="absolute inset-0 w-full h-full object-cover z-0" aria-hidden="true" />
         )}
         <div className="absolute inset-0 z-10 bg-gradient-to-t from-emerald-950/90 via-emerald-950/45 to-emerald-950/25" />
         <div className="relative z-20 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-end pb-12 sm:pb-16 text-white">
@@ -114,7 +117,7 @@ const HomePage = () => {
       {/* Intro */}
       <section className="relative min-h-[60vh] bg-white">
         <div className="absolute inset-0 z-0">
-          <img src={glassesImage} alt="Gözlük koleksiyonu" className="w-full h-full object-cover" loading="lazy" />
+          <img src={glassesImage} alt="" className="w-full h-full object-cover" loading="lazy" decoding="async" />
           <div className="absolute inset-0 bg-black/30" />
         </div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">

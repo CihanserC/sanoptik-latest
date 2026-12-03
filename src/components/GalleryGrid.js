@@ -12,7 +12,7 @@ const importAll = (r) => {
   return images;
 };
 
-const galleryImages = importAll(require.context('../assets/Gallery', false, /\.(png|jpe?g)$/));
+const galleryImages = importAll(require.context('../assets/Gallery', false, /\.(png|jpe?g|webp)$/));
 
 const galleryItems = Object.entries(galleryImages).map(([, src], i) => ({
   id: i + 1,

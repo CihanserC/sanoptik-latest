@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import animationVideo2 from '../assets/animations/animation-2.mp4';
 import animationVideo3 from '../assets/animations/animation-3.mp4';
-import glassesImage from '../assets/Glasses2.png';
+import glassesImage from '../assets/Glasses2.webp';
 
 const Home = () => {
   const videoRef = useRef(null);
