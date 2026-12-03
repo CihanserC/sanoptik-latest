@@ -139,44 +139,4 @@ code {
     }
   }
 
-  .reviews-marquee {
-    overflow: hidden;
-    mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
-    -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
-  }
-
-  .reviews-marquee-track {
-    display: flex;
-    width: max-content;
-    gap: 1.25rem;
-    animation: reviews-marquee 50s linear infinite;
-    will-change: transform;
-  }
-
-  .reviews-marquee:hover .reviews-marquee-track {
-    animation-play-state: paused;
-  }
-
-  @keyframes reviews-marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .reviews-marquee {
-      mask-image: none;
-      -webkit-mask-image: none;
-    }
-
-    .reviews-marquee-track {
-      animation: none;
-      flex-wrap: wrap;
-      width: 100%;
-      justify-content: center;
-    }
-  }
 }

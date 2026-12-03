@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react';
-import SeeAllLink from './SeeAllLink';
-import { AnimatePresence, motion } from 'framer-motion';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import { X } from 'lucide-react';
+import SeeAllLink from './SeeAllLink';
 import { useLanguage } from '../context/LanguageContext';
 
 const importAll = (r) => {
@@ -14,31 +14,78 @@ const importAll = (r) => {
 
 const galleryImages = importAll(require.context('../assets/Gallery', false, /\.(png|jpe?g)$/));
 
-const galleryItems = Object.entries(galleryImages).map(([filename, src], i) => ({
+const galleryItems = Object.entries(galleryImages).map(([, src], i) => ({
   id: i + 1,
   src,
-  alt: `Marka kampanya görseli ${i + 1}`,
 }));
 
+const Lightbox = ({ item, alt, closeLabel, onClose }) => {
+  const closeRef = useRef(null);
+
+  useEffect(() => {
+    const previouslyFocused = document.activeElement;
+    closeRef.current?.focus();
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+      // Only one focusable control: keep focus on it.
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        closeRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = '';
+      previouslyFocused?.focus?.();
+    };
+  }, [onClose]);
+
+  return (
+    <div
+      className="fixed inset-0 z-[60] bg-black/90 flex items-center justify-center p-4"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={alt}
+    >
+      <button
+        ref={closeRef}
+        type="button"
+        onClick={onClose}
+        className="absolute top-4 right-4 inline-flex h-12 w-12 items-center justify-center rounded-full text-white hover:bg-white/10"
+        aria-label={closeLabel}
+      >
+        <X className="w-7 h-7" aria-hidden="true" />
+      </button>
+      <img
+        src={item.src}
+        alt={alt}
+        className="max-w-full max-h-[90vh] object-contain rounded-lg"
+        onClick={(e) => e.stopPropagation()}
+      />
+    </div>
+  );
+};
+
+/**
+ * Collection highlights. The visitor chooses the image; nothing moves on its own.
+ */
 const GalleryGrid = ({ limit, showTitle = true }) => {
-  const { t } = useLanguage();
-  const [lightbox, setLightbox] = useState(null);
+  const { t, isEn } = useLanguage();
+  const [lightboxOpen, setLightboxOpen] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const items = limit ? galleryItems.slice(0, limit) : galleryItems;
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  useEffect(() => {
-    if (prefersReducedMotion || items.length <= 1) return undefined;
-
-    const timer = setInterval(() => {
-      setCurrentIndex((index) => (index + 1) % items.length);
-    }, 4500);
-
-    return () => clearInterval(timer);
-  }, [items.length, prefersReducedMotion]);
+  const closeLightbox = useCallback(() => setLightboxOpen(false), []);
 
   if (items.length === 0) return null;
 
+  const altFor = (index) =>
+    isEn ? `Brand campaign image ${index + 1}` : `Marka kampanya görseli ${index + 1}`;
   const currentItem = items[currentIndex];
 
   return (
@@ -49,91 +96,58 @@ const GalleryGrid = ({ limit, showTitle = true }) => {
             <h2 className="text-3xl font-bold text-center text-emerald-800 mb-4">
               {t('section.gallery')}
             </h2>
-            <p className="text-center text-gray-600 mb-10 max-w-2xl mx-auto">
+            <p className="text-center text-gray-700 mb-10 max-w-2xl mx-auto">
               {t('store.desc')}
             </p>
           </>
         )}
 
-        <div className="relative aspect-[16/10] md:aspect-[21/9] rounded-2xl overflow-hidden bg-gray-100 shadow-lg">
-          <AnimatePresence mode="wait">
-            <motion.button
-              key={currentItem.id}
-              type="button"
-              initial={prefersReducedMotion ? false : { opacity: 0, x: 60 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={prefersReducedMotion ? undefined : { opacity: 0, x: -60 }}
-              transition={{ duration: 0.8, ease: 'easeInOut' }}
-              onClick={() => setLightbox(currentItem)}
-              className="absolute inset-0 w-full h-full focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-inset"
-              aria-label={currentItem.alt}
-            >
-              <img
-                src={currentItem.src}
-                alt={currentItem.alt}
-                className="w-full h-full object-cover"
-                loading="lazy"
-              />
-            </motion.button>
-          </AnimatePresence>
+        <button
+          type="button"
+          onClick={() => setLightboxOpen(true)}
+          className="relative block w-full aspect-[16/10] md:aspect-[21/9] rounded-2xl overflow-hidden bg-emerald-950 shadow-lg focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+          aria-label={isEn ? `Enlarge: ${altFor(currentIndex)}` : `Büyüt: ${altFor(currentIndex)}`}
+        >
+          <motion.img
+            key={currentItem.id}
+            src={currentItem.src}
+            alt={altFor(currentIndex)}
+            initial={prefersReducedMotion ? false : { opacity: 0.4 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+        </button>
 
-          <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
-
-          <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2">
+        {items.length > 1 && (
+          <div className="mt-4 flex flex-wrap gap-3" role="group" aria-label={t('section.gallery')}>
             {items.map((item, index) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => setCurrentIndex(index)}
-                className={`h-2 rounded-full transition-all ${
-                  index === currentIndex ? 'w-8 bg-white' : 'w-2 bg-white/50 hover:bg-white/80'
+                aria-label={isEn ? `Show image ${index + 1}` : `${index + 1}. görseli göster`}
+                aria-pressed={index === currentIndex}
+                className={`w-24 h-16 rounded-lg overflow-hidden border-2 transition-[border-color,opacity] ${
+                  index === currentIndex ? 'border-emerald-700' : 'border-transparent opacity-70 hover:opacity-100'
                 }`}
-                aria-label={`Görsel ${index + 1}`}
-              />
+              >
+                <img src={item.src} alt="" className="w-full h-full object-cover" loading="lazy" />
+              </button>
             ))}
           </div>
-        </div>
-
-        <div className="mt-4 flex gap-3 overflow-x-auto pb-2 scrollbar-thin">
-          {items.map((item, index) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setCurrentIndex(index)}
-              className={`flex-shrink-0 w-24 h-16 rounded-lg overflow-hidden border-2 transition-all ${
-                index === currentIndex ? 'border-emerald-500 scale-105' : 'border-transparent opacity-70 hover:opacity-100'
-              }`}
-            >
-              <img src={item.src} alt="" className="w-full h-full object-cover" loading="lazy" />
-            </button>
-          ))}
-        </div>
+        )}
 
         {limit && <SeeAllLink to="/magazamiz">{t('cta.allCollections')}</SeeAllLink>}
       </div>
 
-      {lightbox && (
-        <div
-          className="fixed inset-0 z-[60] bg-black/90 flex items-center justify-center p-4"
-          onClick={() => setLightbox(null)}
-          role="dialog"
-          aria-label="Görsel önizleme"
-        >
-          <button
-            type="button"
-            onClick={() => setLightbox(null)}
-            className="absolute top-4 right-4 text-white hover:text-emerald-300 p-2"
-            aria-label="Kapat"
-          >
-            <X className="w-8 h-8" />
-          </button>
-          <img
-            src={lightbox.src}
-            alt={lightbox.alt}
-            className="max-w-full max-h-[90vh] object-contain rounded-lg"
-            onClick={(e) => e.stopPropagation()}
-          />
-        </div>
+      {lightboxOpen && (
+        <Lightbox
+          item={currentItem}
+          alt={altFor(currentIndex)}
+          closeLabel={isEn ? 'Close' : 'Kapat'}
+          onClose={closeLightbox}
+        />
       )}
     </section>
   );
