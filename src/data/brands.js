@@ -80,17 +80,27 @@ const DISPLAY_NAMES = {
   'Dolce Gabbana': 'Dolce&Gabbana',
 };
 
-export const brands = brandMeta.map(({ name: key, ...brand }) => ({
-  ...brand,
-  name: DISPLAY_NAMES[key] || key,
-  slug: slugify(key),
-  image: getImage(key),
-  logoScale: logoScaleMap[key] || 1.1,
-  description:
-    `${brand.name}, ${brand.origin} kökenli ${brand.category === 'luxury' ? 'lüks' : brand.category === 'sport' ? 'spor' : 'şık'} bir gözlük markasıdır. SAN Optik mağazamızda ${brand.collections.join(', ')} koleksiyonlarıyla hizmetinizdeyiz.`,
-  descriptionEn:
-    `${brand.name} is a ${brand.category} eyewear brand from ${brand.origin}. Available at SAN Optik with ${brand.collections.join(', ')} collections.`,
-}));
+// Readable collection names for the description sentence.
+const COLLECTION_WORDS = {
+  tr: { optik: 'optik', gunes: 'güneş', klasik: 'klasik', cocuk: 'çocuk', spor: 'spor' },
+  en: { optik: 'optical', gunes: 'sunglass', klasik: 'classic', cocuk: 'kids', spor: 'sport' },
+};
+const listCollections = (keys, lang) => keys.map((k) => COLLECTION_WORDS[lang][k] || k).join(', ');
+
+export const brands = brandMeta.map(({ name: key, ...brand }) => {
+  const name = DISPLAY_NAMES[key] || key;
+  return {
+    ...brand,
+    name,
+    slug: slugify(key),
+    image: getImage(key),
+    logoScale: logoScaleMap[key] || 1.1,
+    description:
+      `${name}, ${brand.origin} kökenli ${brand.category === 'luxury' ? 'lüks' : brand.category === 'sport' ? 'spor' : 'şık'} bir gözlük markasıdır. SAN Optik mağazamızda ${listCollections(brand.collections, 'tr')} koleksiyonlarıyla hizmetinizdeyiz.`,
+    descriptionEn:
+      `${name} is a ${brand.category} eyewear brand from ${brand.origin}. Available at SAN Optik with ${listCollections(brand.collections, 'en')} collections.`,
+  };
+});
 
 export const getBrandBySlug = (slug) => brands.find((b) => b.slug === slug);
 
