@@ -18,7 +18,7 @@ const VisitUs = () => {
     <section className="bg-emerald-950 text-white" aria-labelledby="visit-us-title">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-end">
         <div>
-          <h2 id="visit-us-title" className="text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight tracking-[-0.02em] text-white">
+          <h2 id="visit-us-title" className="section-title text-white">
             {t('visit.title')}
           </h2>
           <p className="mt-4 max-w-[52ch] text-emerald-50/85">{t('visit.desc')}</p>

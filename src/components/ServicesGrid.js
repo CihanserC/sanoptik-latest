@@ -13,7 +13,7 @@ const ServicesGrid = ({ limit, showTitle = true }) => {
     <section className={showTitle ? 'py-16 bg-white' : ''} id="hizmetler">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {showTitle && (
-          <h2 className="text-3xl font-bold text-center text-emerald-800 mb-10">
+          <h2 className="section-title text-center mb-10">
             {t('section.services')}
           </h2>
         )}
@@ -32,10 +32,10 @@ const ServicesGrid = ({ limit, showTitle = true }) => {
                 <h3 className="text-xl font-semibold text-gray-800 mb-2">
                   {isEn ? service.titleEn : service.title}
                 </h3>
-                <p className="text-gray-600 text-sm leading-relaxed mb-4">
+                <p className="text-gray-700 text-base leading-relaxed mb-4">
                   {isEn ? service.shortEn : service.short}
                 </p>
-                <span className="inline-flex items-center gap-1.5 text-emerald-600 font-medium text-sm group-hover:underline">
+                <span className="inline-flex items-center gap-1.5 text-emerald-800 font-semibold text-sm group-hover:underline">
                   <Eye className="w-4 h-4" />
                   {t('cta.serviceDetails')}
                 </span>

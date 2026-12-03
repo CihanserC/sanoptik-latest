@@ -12,7 +12,7 @@ const BlogPreview = ({ limit = 3 }) => {
   return (
     <section className="py-16 blog-surface blog-reading" id="blog">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-bold text-center text-emerald-800 mb-10">
+        <h2 className="section-title text-center mb-10">
           {t('section.blog')}
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -29,7 +29,7 @@ const BlogPreview = ({ limit = 3 }) => {
                 </p>
                 <Link
                   to={`/blog/${post.slug}`}
-                  className="inline-flex items-center gap-1.5 text-emerald-600 font-medium text-sm hover:underline"
+                  className="inline-flex items-center gap-1.5 text-emerald-800 font-semibold text-sm hover:underline"
                 >
                   <BookOpen className="w-4 h-4" />
                   {t('cta.readMore')}

@@ -119,7 +119,7 @@ const HomePage = () => {
         </div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <div className="max-w-3xl text-white">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
+            <h2 className="section-title text-white mb-6">
               {t('intro.title')}
             </h2>
             <p className="text-lg leading-relaxed mb-6 max-w-[65ch]">

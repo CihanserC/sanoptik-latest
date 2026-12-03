@@ -13,7 +13,7 @@ const FAQ = ({ limit, showTitle = true }) => {
     <section className={showTitle ? 'py-16 bg-gray-50' : 'pt-12 pb-16 bg-white'} id="sss">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         {showTitle && (
-          <h2 className="text-3xl font-bold text-center text-emerald-800 mb-10">
+          <h2 className="section-title text-center mb-10">
             {t('section.faq')}
           </h2>
         )}

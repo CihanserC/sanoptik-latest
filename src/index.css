@@ -31,6 +31,14 @@
   p {
     @apply text-base sm:text-lg leading-relaxed;
   }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  p, li, dd {
+    text-wrap: pretty;
+  }
 }
 
 /* Safe area insets for modern mobile browsers */
@@ -107,6 +115,17 @@ code {
 }
 
 @layer components {
+  /* One role for every homepage/section heading: Playfair, balanced, one size ramp. */
+  .section-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.875rem, 1.35rem + 1.6vw, 2.625rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    color: #064e3b;
+  }
+
   .blog-surface {
     background-color: #f5faf7;
     background-image:
@@ -120,7 +139,7 @@ code {
   }
 
   .blog-reading h1,
-  .blog-reading h2,
+  .blog-reading h2:not(.section-title),
   .blog-reading h3 {
     font-family: inherit;
     font-weight: 600;

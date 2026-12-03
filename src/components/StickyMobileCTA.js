@@ -16,7 +16,7 @@ const StickyMobileCTA = () => {
           aria-label={t('cta.call')}
         >
           <Phone className="w-5 h-5 mb-1" />
-          <span className="text-xs font-medium">{t('cta.call')}</span>
+          <span className="text-[0.8125rem] font-semibold">{t('cta.call')}</span>
         </a>
         <a
           href={buildQuickWhatsAppUrl(isEn)}
@@ -26,7 +26,7 @@ const StickyMobileCTA = () => {
           aria-label={t('cta.whatsapp')}
         >
           <MessageCircle className="w-5 h-5 mb-1" />
-          <span className="text-xs font-medium">WhatsApp</span>
+          <span className="text-[0.8125rem] font-semibold">WhatsApp</span>
         </a>
         <a
           href={SITE.mapsUrl}
@@ -36,7 +36,7 @@ const StickyMobileCTA = () => {
           aria-label={t('cta.directions')}
         >
           <MapPin className="w-5 h-5 mb-1" />
-          <span className="text-xs font-medium">{t('cta.directions')}</span>
+          <span className="text-[0.8125rem] font-semibold">{t('cta.directions')}</span>
         </a>
       </div>
     </div>

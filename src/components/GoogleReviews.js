@@ -29,7 +29,7 @@ const GoogleReviews = ({ variant = 'dark', showTitle = true }) => {
         </span>
         <div>
           {showTitle && (
-            <h2 className={`text-2xl sm:text-3xl font-semibold leading-tight ${isDark ? 'text-white' : 'text-emerald-900'}`}>
+            <h2 className={`section-title ${isDark ? 'text-white' : 'text-emerald-900'}`}>
               {t('section.googleReviews')}
             </h2>
           )}

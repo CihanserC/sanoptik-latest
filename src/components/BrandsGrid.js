@@ -14,7 +14,7 @@ const BrandsGrid = ({ featuredOnly = false, showTitle = true }) => {
   return (
     <section className={showTitle ? 'bg-emerald-500 py-12 px-4 sm:px-6 lg:px-20' : ''} id="markalar">
       {showTitle && (
-        <h2 className="text-3xl font-bold text-center text-white mb-10">
+        <h2 className="section-title text-center text-white mb-10">
           {featuredOnly ? t('section.featuredBrands') : t('section.brands')}
         </h2>
       )}
