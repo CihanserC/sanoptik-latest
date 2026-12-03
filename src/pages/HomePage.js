@@ -62,6 +62,8 @@ const HomePage = () => {
           <img src={heroPoster} alt="" className="absolute inset-0 w-full h-full object-cover z-0" aria-hidden="true" />
         )}
         <div className="absolute inset-0 z-10 bg-gradient-to-t from-emerald-950/90 via-emerald-950/45 to-emerald-950/25" />
+        {/* Keeps the transparent header readable over bright frames */}
+        <div className="absolute inset-x-0 top-0 h-36 z-10 bg-gradient-to-b from-emerald-950/80 to-transparent" />
         <div className="relative z-20 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-end pb-12 sm:pb-16 text-white">
           <motion.h1
             initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}

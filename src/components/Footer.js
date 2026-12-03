@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { MapPin, Phone, Clock, Instagram } from 'lucide-react';
 import { SITE, FOOTER_LINKS } from '../data/site';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -19,7 +20,7 @@ const Footer = () => {
               <h2 className="font-sans text-xl font-semibold mb-4">{t('footer.contactUs')}</h2>
               <div className="space-y-3">
                 <div className="flex items-start gap-2">
-                  <span role="img" aria-label="location">📍</span>
+                  <MapPin className="w-4 h-4 mt-1 shrink-0 text-emerald-300" aria-hidden="true" />
                   <a
                     href={SITE.mapsUrl}
                     target="_blank"
@@ -30,13 +31,13 @@ const Footer = () => {
                   </a>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span role="img" aria-label="phone">📞</span>
+                  <Phone className="w-4 h-4 shrink-0 text-emerald-300" aria-hidden="true" />
                   <a href={`tel:${SITE.phoneRaw}`} className="text-sm hover:text-emerald-200 transition-colors">
                     {SITE.phone}
                   </a>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span role="img" aria-label="clock">🕒</span>
+                  <Clock className="w-4 h-4 shrink-0 text-emerald-300" aria-hidden="true" />
                   <span className="text-sm">{isEn ? SITE.hoursEn : SITE.hours}</span>
                 </div>
                 <a
@@ -45,12 +46,8 @@ const Footer = () => {
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 text-white hover:text-emerald-200 transition-colors"
                 >
-                  <img
-                    src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png"
-                    alt="Instagram"
-                    className="w-5 h-5"
-                  />
-                  <span className="text-sm font-semibold">San Optik Instagram</span>
+                  <Instagram className="w-4 h-4 shrink-0 text-emerald-300" aria-hidden="true" />
+                  <span className="text-sm font-semibold">@san_optikk</span>
                 </a>
                 <Link
                   to="/randevu"

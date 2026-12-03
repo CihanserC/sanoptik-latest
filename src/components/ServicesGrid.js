@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Eye } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import SeeAllLink from './SeeAllLink';
 import { useLanguage } from '../context/LanguageContext';
 import { services } from '../data/services';
@@ -24,20 +24,18 @@ const ServicesGrid = ({ limit, showTitle = true }) => {
               <Link
                 key={service.slug}
                 to={`/hizmetler/${service.slug}`}
-                className="group bg-white border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-lg hover:border-emerald-200 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="group bg-white border border-gray-200 rounded-2xl p-6 hover:border-emerald-700 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
               >
-                <div className="w-14 h-14 bg-emerald-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-emerald-600 transition-colors">
-                  <Icon className="w-7 h-7 text-emerald-700 group-hover:text-white transition-colors" />
-                </div>
-                <h3 className="text-xl font-semibold text-gray-800 mb-2">
+                <h3 className="flex items-center gap-3 text-xl font-semibold text-gray-900 mb-2">
+                  <Icon className="w-6 h-6 shrink-0 text-emerald-700" aria-hidden="true" />
                   {isEn ? service.titleEn : service.title}
                 </h3>
                 <p className="text-gray-700 text-base leading-relaxed mb-4">
                   {isEn ? service.shortEn : service.short}
                 </p>
                 <span className="inline-flex items-center gap-1.5 text-emerald-800 font-semibold text-sm group-hover:underline">
-                  <Eye className="w-4 h-4" />
                   {t('cta.serviceDetails')}
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>
               </Link>
             );

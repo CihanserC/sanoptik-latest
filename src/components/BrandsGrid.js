@@ -24,13 +24,13 @@ const BrandsGrid = ({ featuredOnly = false, showTitle = true }) => {
           <Link
             key={brand.slug}
             to={`/markalar/${brand.slug}`}
-            className="bg-white shadow-lg rounded-xl overflow-hidden flex flex-col h-44 transition transform hover:scale-105 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-white"
+            className="bg-white rounded-xl overflow-hidden flex flex-col h-44 ring-1 ring-black/5 transition-shadow hover:shadow-[0_8px_24px_rgba(0,0,0,0.25)] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-emerald-800"
           >
             <div className="flex-1 flex items-center justify-center px-2 pt-2 pb-1 min-h-0 overflow-hidden">
               {brand.image ? (
                 <img
                   src={brand.image}
-                  alt={`${brand.name} gözlük markası`}
+                  alt={brand.name}
                   className="w-full h-full object-contain"
                   style={{ transform: `scale(${brand.logoScale})` }}
                   loading="lazy"

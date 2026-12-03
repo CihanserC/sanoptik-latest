@@ -74,11 +74,18 @@ const brandMeta = [
   { name: 'Just Cavalli', category: 'fashion', origin: 'İtalya', collections: ['gunes', 'optik'] },
 ];
 
-export const brands = brandMeta.map((brand) => ({
+// Official spelling shown to visitors; the key (file name / slug) stays as is.
+const DISPLAY_NAMES = {
+  Rayban: 'Ray-Ban',
+  'Dolce Gabbana': 'Dolce&Gabbana',
+};
+
+export const brands = brandMeta.map(({ name: key, ...brand }) => ({
   ...brand,
-  slug: slugify(brand.name),
-  image: getImage(brand.name),
-  logoScale: logoScaleMap[brand.name] || 1.1,
+  name: DISPLAY_NAMES[key] || key,
+  slug: slugify(key),
+  image: getImage(key),
+  logoScale: logoScaleMap[key] || 1.1,
   description:
     `${brand.name}, ${brand.origin} kökenli ${brand.category === 'luxury' ? 'lüks' : brand.category === 'sport' ? 'spor' : 'şık'} bir gözlük markasıdır. SAN Optik mağazamızda ${brand.collections.join(', ')} koleksiyonlarıyla hizmetinizdeyiz.`,
   descriptionEn:

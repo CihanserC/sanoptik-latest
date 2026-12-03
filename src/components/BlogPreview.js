@@ -17,8 +17,7 @@ const BlogPreview = ({ limit = 3 }) => {
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {posts.map((post) => (
-            <article key={post.slug} className="bg-white/90 backdrop-blur-sm rounded-2xl shadow-sm border border-emerald-100/60 overflow-hidden hover:shadow-md transition-shadow">
-              <div className="h-2 bg-gradient-to-r from-emerald-500 to-emerald-700" />
+            <article key={post.slug} className="bg-white rounded-2xl border border-emerald-100 overflow-hidden hover:border-emerald-700 transition-colors">
               <div className="p-6">
                 <p className="text-sm text-gray-600 mb-3">{post.readTime}</p>
                 <h3 className="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">

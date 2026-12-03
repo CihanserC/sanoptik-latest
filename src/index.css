@@ -78,6 +78,11 @@ h1, h2, .font-display {
   padding-bottom: env(safe-area-inset-bottom, 0);
 }
 
+::selection {
+  background: #a7f3d0;
+  color: #022c22;
+}
+
 *:focus-visible {
   outline: 2px solid #059669;
   outline-offset: 2px;
@@ -127,11 +132,7 @@ code {
   }
 
   .blog-surface {
-    background-color: #f5faf7;
-    background-image:
-      radial-gradient(circle at 1px 1px, rgb(16 185 129 / 0.07) 1px, transparent 0),
-      linear-gradient(160deg, #ecfdf5 0%, #f8fafc 50%, #f0fdf4 100%);
-    background-size: 28px 28px, 100% 100%;
+    background-color: #f2f8f5;
   }
 
   .blog-reading {
