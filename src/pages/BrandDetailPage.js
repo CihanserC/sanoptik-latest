@@ -15,6 +15,11 @@ const collectionLabels = {
   spor: { tr: 'Spor', en: 'Sport' },
 };
 
+const CATEGORY_LABELS = {
+  tr: { luxury: 'Lüks', premium: 'Premium', fashion: 'Moda', sport: 'Spor', everyday: 'Günlük', kids: 'Çocuk' },
+  en: { luxury: 'Luxury', premium: 'Premium', fashion: 'Fashion', sport: 'Sport', everyday: 'Everyday', kids: 'Kids' },
+};
+
 const BrandDetailPage = () => {
   const { slug } = useParams();
   const brand = getBrandBySlug(slug);
@@ -60,7 +65,7 @@ const BrandDetailPage = () => {
                 </div>
                 <div className="bg-emerald-50 rounded-xl p-4">
                   <p className="text-emerald-600 font-medium mb-1">{isEn ? 'Category' : 'Kategori'}</p>
-                  <p className="text-gray-800 capitalize">{brand.category}</p>
+                  <p className="text-gray-800">{(isEn ? CATEGORY_LABELS.en : CATEGORY_LABELS.tr)[brand.category] || brand.category}</p>
                 </div>
               </div>
               <h2 className="text-lg font-semibold text-emerald-800 mb-3">
