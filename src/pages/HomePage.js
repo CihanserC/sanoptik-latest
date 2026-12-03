@@ -125,8 +125,8 @@ const HomePage = () => {
             </h2>
             <p className="text-lg leading-relaxed mb-6 max-w-[65ch]">
               {isEn
-                ? 'SAN Optik combines quality eyewear with style, offering a perfect shopping experience. With modern technology and our expert team, we help you make the right choice for your eye health.'
-                : 'San optik, kaliteli gözlükleri şıklıkla buluştururken her müşterisine mükemmel bir alışveriş deneyimi sunmayı amaçlar. Modern teknolojilerle donatılmış mağazamızda uzman ekibimiz eşliğinde en doğru seçimi yapmanıza yardımcı oluyoruz.'}
+                ? 'Choosing glasses takes time. At SAN Optik we try frames on with you, talk through your prescription and routine, and help you find the pair that suits you, from sunglasses to progressive lenses.'
+                : 'Gözlük seçmek zaman ister. SAN Optik\'te çerçeveleri sizinle birlikte deniyor, numaranızı ve günlük kullanımınızı konuşuyor, güneş gözlüğünden progresif camlara kadar size yakışanı birlikte buluyoruz.'}
             </p>
             <Link to="/hakkimizda" className="inline-flex items-center gap-2 text-emerald-300 font-semibold hover:text-white transition-colors">
               <Info className="w-4 h-4" />

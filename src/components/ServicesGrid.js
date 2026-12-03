@@ -36,7 +36,7 @@ const ServicesGrid = ({ limit, showTitle = true }) => {
                 </p>
                 <span className="inline-flex items-center gap-1.5 text-emerald-600 font-medium text-sm group-hover:underline">
                   <Eye className="w-4 h-4" />
-                  {t('cta.details')}
+                  {t('cta.serviceDetails')}
                 </span>
               </Link>
             );

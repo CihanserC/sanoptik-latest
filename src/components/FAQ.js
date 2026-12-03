@@ -49,7 +49,7 @@ const FAQ = ({ limit, showTitle = true }) => {
               className="inline-flex items-center gap-2 px-6 py-3 bg-emerald-600 text-white rounded-full hover:bg-emerald-700 transition-colors font-medium"
             >
               <HelpCircle className="w-4 h-4" />
-              {t('section.faq')}
+              {t('cta.allQuestions')}
             </Link>
           </div>
         )}

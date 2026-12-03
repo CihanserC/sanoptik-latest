@@ -53,7 +53,7 @@ const BlogPreview = ({ limit = 3 }) => {
             className="inline-flex items-center gap-2 px-6 py-3 bg-emerald-600 text-white rounded-full hover:bg-emerald-700 transition-colors font-medium"
           >
             <Newspaper className="w-4 h-4" />
-            {t('section.blog')}
+            {t('cta.allPosts')}
           </Link>
         </div>
       </div>

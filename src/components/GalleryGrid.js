@@ -17,7 +17,7 @@ const galleryImages = importAll(require.context('../assets/Gallery', false, /\.(
 const galleryItems = Object.entries(galleryImages).map(([filename, src], i) => ({
   id: i + 1,
   src,
-  alt: `SAN Optik mağaza görseli ${i + 1}`,
+  alt: `Marka kampanya görseli ${i + 1}`,
 }));
 
 const GalleryGrid = ({ limit, showTitle = true }) => {
