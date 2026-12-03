@@ -6,6 +6,13 @@ export const SITE = {
   address: 'Adalet, 1586/13. Sk. No:1C, 35530 Bayraklı/İzmir',
   hours: 'Pazartesi - Cumartesi: 09:00 - 19:30',
   hoursEn: 'Monday - Saturday: 09:00 - 7:30 PM',
+  // Machine-readable hours (shop timezone). Sunday closed.
+  timeZone: 'Europe/Istanbul',
+  openDays: [1, 2, 3, 4, 5, 6],
+  opensAt: '09:00',
+  closesAt: '19:30',
+  addressShort: 'Adalet Mah., Bayraklı / İzmir',
+  addressShortEn: 'Adalet, Bayraklı / Izmir',
   instagram: 'https://www.instagram.com/san_optikk',
   mapsUrl: 'https://www.google.com/maps/dir/?api=1&destination=38.4526326,27.1799576',
   mapsEmbed:

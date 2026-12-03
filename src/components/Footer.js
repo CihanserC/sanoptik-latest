@@ -11,14 +11,23 @@ const Footer = () => {
     <footer className="bg-emerald-900">
       <div className="text-white py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-center mb-6">{t('section.contact')}</h2>
+          <p className="font-display text-3xl sm:text-4xl font-semibold text-center mb-8 text-balance">
+            {t('footer.signoff')}
+          </p>
           <div className="flex flex-col md:flex-row gap-6">
             <div className="md:w-2/5">
-              <h3 className="text-xl font-semibold mb-4">{t('footer.contactUs')}</h3>
+              <h2 className="font-sans text-xl font-semibold mb-4">{t('footer.contactUs')}</h2>
               <div className="space-y-3">
                 <div className="flex items-start gap-2">
                   <span role="img" aria-label="location">📍</span>
-                  <span className="text-sm">{SITE.address}</span>
+                  <a
+                    href={SITE.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm underline decoration-white/40 underline-offset-4 hover:decoration-white"
+                  >
+                    {SITE.address}
+                  </a>
                 </div>
                 <div className="flex items-center gap-2">
                   <span role="img" aria-label="phone">📞</span>

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { Info } from 'lucide-react';
+import { Info, MapPin, Navigation } from 'lucide-react';
 import { motion } from 'framer-motion';
 import animationVideo2 from '../assets/animations/animation-2.mp4';
 import animationVideo3 from '../assets/animations/animation-3.mp4';
@@ -15,10 +15,16 @@ import ReviewsSection from '../components/ReviewsSection';
 import GalleryGrid from '../components/GalleryGrid';
 import BlogPreview from '../components/BlogPreview';
 import FAQ from '../components/FAQ';
+import VisitUs from '../components/VisitUs';
+import { WhatsAppIcon } from '../components/WhatsAppButton';
+import { SITE } from '../data/site';
+import { buildQuickWhatsAppUrl } from '../utils/whatsapp';
+import { useOpenStatus } from '../utils/openStatus';
 
 const HomePage = () => {
   const videoRef = useRef(null);
   const { t, isEn } = useLanguage();
+  const openStatus = useOpenStatus(isEn);
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   usePageTitle(
@@ -36,8 +42,8 @@ const HomePage = () => {
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative w-full h-screen overflow-hidden font-sans bg-emerald-950">
+      {/* Hero: brand line, what + where, and the two actions a neighbour needs */}
+      <section className="relative w-full h-[78svh] min-h-[34rem] overflow-hidden bg-emerald-950">
         {!prefersReducedMotion ? (
           <video
             ref={videoRef}
@@ -46,45 +52,61 @@ const HomePage = () => {
             muted
             playsInline
             className="absolute inset-0 w-full h-full object-cover z-0"
-            aria-label="SAN Optik tanıtım videosu"
+            aria-hidden="true"
           >
             <source src={animationVideo3} type="video/mp4" />
           </video>
         ) : (
           <img src={glassesImage} alt="" className="absolute inset-0 w-full h-full object-cover z-0" aria-hidden="true" />
         )}
-        <div className="absolute inset-0 bg-emerald-950/40 z-10" />
-        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center text-white text-center px-4">
+        <div className="absolute inset-0 z-10 bg-gradient-to-t from-emerald-950/90 via-emerald-950/45 to-emerald-950/25" />
+        <div className="relative z-20 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-end pb-12 sm:pb-16 text-white">
           <motion.h1
-            initial={prefersReducedMotion ? false : { opacity: 0, y: -20 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1 }}
-            className="font-sans text-5xl md:text-7xl font-bold tracking-tight"
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-3xl text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.08] tracking-[-0.02em] text-balance"
           >
-            SAN OPTİK
+            {t('hero.tagline')}
           </motion.h1>
-          <motion.p
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.5 }}
-            className="mt-4 text-lg md:text-xl max-w-2xl"
-          >
+          <p className="mt-5 max-w-[34rem] text-lg sm:text-xl leading-relaxed text-white/90">
             {t('hero.subtitle')}
-          </motion.p>
-          <div className="mt-12 flex flex-col sm:flex-row gap-4">
-            <Link
-              to="/hizmetler"
-              className="px-10 py-5 bg-gradient-to-r from-emerald-400 to-emerald-600 border border-white/20 rounded-full text-white text-xl font-medium shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:scale-105 transition-transform"
+          </p>
+
+          <div className="mt-8 flex flex-col sm:flex-row gap-3">
+            <a
+              href={buildQuickWhatsAppUrl(isEn)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-3 min-h-[3.25rem] px-7 rounded-full bg-white text-emerald-950 text-base font-semibold hover:bg-emerald-50 transition-colors"
             >
-              {t('cta.explore')}
-            </Link>
-            <Link
-              to="/randevu"
-              className="px-10 py-5 bg-white/10 backdrop-blur border border-white/30 rounded-full text-white text-xl font-medium hover:bg-white/20 transition-colors"
+              <WhatsAppIcon className="w-5 h-5 text-[#1DA851]" />
+              {t('cta.whatsappHero')}
+            </a>
+            <a
+              href={SITE.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-3 min-h-[3.25rem] px-7 rounded-full border border-white/60 text-white text-base font-semibold hover:bg-white/10 transition-colors"
             >
-              {t('cta.appointment')}
-            </Link>
+              <Navigation className="w-5 h-5" aria-hidden="true" />
+              {t('cta.directions')}
+            </a>
           </div>
+
+          <p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm sm:text-base text-white/85">
+            <span className="inline-flex items-center gap-2">
+              <MapPin className="w-4 h-4" aria-hidden="true" />
+              {isEn ? SITE.addressShortEn : SITE.addressShort}
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <span
+                className={`w-2 h-2 rounded-full ${openStatus.open ? 'bg-emerald-300' : 'bg-amber-300'}`}
+                aria-hidden="true"
+              />
+              {openStatus.label}
+            </span>
+          </p>
         </div>
       </section>
 
@@ -99,9 +121,9 @@ const HomePage = () => {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <div className="max-w-3xl text-white">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
-              {t('hero.tagline')}
+              {t('intro.title')}
             </h2>
-            <p className="text-lg leading-relaxed mb-6">
+            <p className="text-lg leading-relaxed mb-6 max-w-[65ch]">
               {isEn
                 ? 'SAN Optik combines quality eyewear with style, offering a perfect shopping experience. With modern technology and our expert team, we help you make the right choice for your eye health.'
                 : 'San optik, kaliteli gözlükleri şıklıkla buluştururken her müşterisine mükemmel bir alışveriş deneyimi sunmayı amaçlar. Modern teknolojilerle donatılmış mağazamızda uzman ekibimiz eşliğinde en doğru seçimi yapmanıza yardımcı oluyoruz.'}
@@ -126,6 +148,7 @@ const HomePage = () => {
       <div className="bg-emerald-500 py-12 px-4 sm:px-6 lg:px-20">
         <BrandsGrid featuredOnly showTitle />
       </div>
+      <VisitUs />
       <HowItWorks />
       <ReviewsSection />
       <GalleryGrid limit={4} />
