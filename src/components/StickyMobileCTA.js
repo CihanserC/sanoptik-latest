@@ -22,7 +22,7 @@ const StickyMobileCTA = () => {
           href={buildQuickWhatsAppUrl(isEn)}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex flex-col items-center justify-center py-3 text-green-600 hover:bg-green-50 transition-colors focus:outline-none focus:bg-green-50"
+          className="flex flex-col items-center justify-center py-3 text-green-800 hover:bg-green-50 transition-colors focus:outline-none focus:bg-green-50"
           aria-label={t('cta.whatsapp')}
         >
           <MessageCircle className="w-5 h-5 mb-1" />

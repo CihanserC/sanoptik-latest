@@ -54,7 +54,7 @@ const Footer = () => {
                 </a>
                 <Link
                   to="/randevu"
-                  className="inline-block mt-2 px-5 py-2 bg-emerald-600 rounded-full text-sm font-semibold hover:bg-emerald-500 transition-colors"
+                  className="mt-2 inline-flex items-center min-h-[2.75rem] px-5 bg-white text-emerald-900 rounded-full text-sm font-semibold hover:bg-emerald-50 transition-colors"
                 >
                   {t('nav.appointment')}
                 </Link>

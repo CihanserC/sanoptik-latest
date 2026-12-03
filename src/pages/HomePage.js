@@ -136,9 +136,7 @@ const HomePage = () => {
       </section>
 
       <ServicesGrid limit={6} />
-      <div className="bg-emerald-500 py-12 px-4 sm:px-6 lg:px-20">
-        <BrandsGrid featuredOnly showTitle />
-      </div>
+      <BrandsGrid featuredOnly showTitle />
       <VisitUs />
       <HowItWorks />
       <ReviewsSection />

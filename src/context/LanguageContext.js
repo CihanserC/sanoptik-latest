@@ -1,4 +1,15 @@
-import React, { createContext, useContext, useState, useCallback } from 'react';
+import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
+
+const STORAGE_KEY = 'sanoptik.lang';
+
+const readStoredLang = () => {
+  try {
+    const v = window.localStorage.getItem(STORAGE_KEY);
+    return v === 'en' || v === 'tr' ? v : 'tr';
+  } catch {
+    return 'tr';
+  }
+};
 
 const translations = {
   tr: {
@@ -55,19 +66,27 @@ const translations = {
     'campaign.title': 'Yaz Koleksiyonu 2026',
     'campaign.desc': 'Seçili güneş gözlüğü modellerinde özel fırsatlar. Mağazamızı ziyaret edin!',
     'campaign.cta': 'Kampanyayı İncele',
-    'appointment.title': 'Randevu Al',
+    'appointment.title': 'Randevu İsteyin',
     'appointment.name': 'Ad Soyad',
     'appointment.phone': 'Telefon',
     'appointment.date': 'Tercih Edilen Tarih',
     'appointment.time': 'Tercih Edilen Saat',
     'appointment.service': 'Hizmet',
     'appointment.note': 'Not (isteğe bağlı)',
-    'appointment.success': 'WhatsApp açılıyor. Mesajı göndermeniz yeterli; uygun saati size yazarak onaylayacağız.',
+    'appointment.success': 'WhatsApp açıldı. Mesajı göndermeniz yeterli; uygun saati size yazarak onaylayacağız.',
+    'appointment.hint': 'Gönderdiğinizde WhatsApp hazır bir mesajla açılır. Randevu, biz size yazıp onayladığımızda kesinleşir.',
+    'appointment.hours': 'Pazartesi–Cumartesi, 09:00–19:00 arası 30 dakikalık aralıklar. Pazar kapalıyız.',
+    'appointment.closedDay': 'Pazar günleri kapalıyız. Lütfen başka bir gün seçin.',
+    'appointment.pastTime': 'Bu saat geçti. Lütfen daha ileri bir saat seçin.',
+    'appointment.submit': "WhatsApp'ta randevu iste",
+    'appointment.notOpened': 'WhatsApp açılmadıysa:',
+    'appointment.openWhatsapp': "mesajı WhatsApp'ta açın",
     'footer.privacy': 'Gizlilik Politikası',
     'footer.rights': 'Tüm hakları saklıdır.',
     'footer.contactUs': 'Bizimle İletişime Geçin',
     'breadcrumb.home': 'Ana Sayfa',
     'lang.switch': 'EN',
+    'lang.switchLabel': 'Switch to English',
     'stats.brands': 'Marka',
     'stats.experience': 'Yıl Tecrübe',
     'stats.customers': 'Mutlu Müşteri',
@@ -129,19 +148,27 @@ const translations = {
     'campaign.title': 'Summer Collection 2026',
     'campaign.desc': 'Special offers on selected sunglasses. Visit our store!',
     'campaign.cta': 'View Campaign',
-    'appointment.title': 'Book Appointment',
+    'appointment.title': 'Request a Time',
     'appointment.name': 'Full Name',
     'appointment.phone': 'Phone',
     'appointment.date': 'Preferred Date',
     'appointment.time': 'Preferred Time',
     'appointment.service': 'Service',
     'appointment.note': 'Note (optional)',
-    'appointment.success': 'WhatsApp is opening. Just send the message; we will reply to confirm a time.',
+    'appointment.success': 'WhatsApp is open. Just send the message; we will reply to confirm a time.',
+    'appointment.hint': 'Sending opens WhatsApp with a ready message. Your appointment is set once we reply to confirm.',
+    'appointment.hours': 'Monday–Saturday, 30-minute slots from 09:00 to 19:00. Closed on Sundays.',
+    'appointment.closedDay': 'We are closed on Sundays. Please pick another day.',
+    'appointment.pastTime': 'That time has passed. Please pick a later time.',
+    'appointment.submit': 'Request on WhatsApp',
+    'appointment.notOpened': 'If WhatsApp did not open:',
+    'appointment.openWhatsapp': 'open the message in WhatsApp',
     'footer.privacy': 'Privacy Policy',
     'footer.rights': 'All rights reserved.',
     'footer.contactUs': 'Contact Us',
     'breadcrumb.home': 'Home',
     'lang.switch': 'TR',
+    'lang.switchLabel': 'Türkçeye geç',
     'stats.brands': 'Brands',
     'stats.experience': 'Years Experience',
     'stats.customers': 'Happy Customers',
@@ -154,7 +181,16 @@ const translations = {
 const LanguageContext = createContext();
 
 export const LanguageProvider = ({ children }) => {
-  const [lang, setLang] = useState('tr');
+  const [lang, setLang] = useState(readStoredLang);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    try {
+      window.localStorage.setItem(STORAGE_KEY, lang);
+    } catch {
+      /* storage unavailable: choice lasts for this visit only */
+    }
+  }, [lang]);
 
   const t = useCallback(
     (key) => translations[lang][key] || key,

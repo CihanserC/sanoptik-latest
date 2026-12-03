@@ -56,12 +56,13 @@ const Header = () => {
               <Link
                 key={link.path}
                 to={link.path}
-                className={`hover:scale-105 transition duration-300 font-medium text-sm ${
-                  location.pathname === link.path
-                    ? 'text-emerald-600 font-semibold'
-                    : lightHeader
-                    ? 'text-gray-700 hover:text-emerald-600'
-                    : 'text-white hover:text-emerald-200'
+                aria-current={location.pathname === link.path ? 'page' : undefined}
+                className={`inline-flex items-center min-h-[2.75rem] text-sm font-medium underline-offset-[6px] decoration-2 transition-colors ${
+                  location.pathname === link.path ? 'underline font-semibold' : 'hover:underline'
+                } ${
+                  lightHeader
+                    ? 'text-gray-800 hover:text-emerald-800 decoration-emerald-700'
+                    : 'text-white decoration-white/70'
                 }`}
               >
                 {t(link.labelKey)}
@@ -75,14 +76,14 @@ const Header = () => {
                   ? 'border-emerald-200 text-emerald-700 hover:bg-emerald-50'
                   : 'border-white/30 text-white hover:bg-white/10'
               }`}
-              aria-label="Dil değiştir"
+              aria-label={t('lang.switchLabel')}
             >
-              <Globe className="w-4 h-4" />
+              <Globe className="w-4 h-4" aria-hidden="true" />
               {t('lang.switch')}
             </button>
             <Link
               to="/randevu"
-              className="px-4 py-2 bg-emerald-600 text-white rounded-full text-sm font-semibold hover:bg-emerald-700 transition-colors"
+              className="inline-flex items-center min-h-[2.75rem] px-5 bg-emerald-800 text-white rounded-full text-sm font-semibold hover:bg-emerald-900 transition-colors"
             >
               {t('nav.appointment')}
             </Link>
@@ -92,15 +93,16 @@ const Header = () => {
             <button
               type="button"
               onClick={toggleLang}
-              className={`p-2 rounded-lg ${lightHeader ? 'text-emerald-700' : 'text-white'}`}
-              aria-label="Dil değiştir"
+              className={`inline-flex items-center gap-1.5 min-h-[2.75rem] px-2 rounded-lg text-sm font-semibold ${lightHeader ? 'text-emerald-800' : 'text-white'}`}
+              aria-label={t('lang.switchLabel')}
             >
-              <Globe className="w-5 h-5" />
+              <Globe className="w-5 h-5" aria-hidden="true" />
+              {t('lang.switch')}
             </button>
             <button
               type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
-              className={`p-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 ${
+              className={`inline-flex items-center justify-center w-11 h-11 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 ${
                 lightHeader ? 'text-gray-700' : 'text-white'
               }`}
               aria-label={mobileOpen ? 'Menüyü kapat' : 'Menüyü aç'}
@@ -137,7 +139,7 @@ const Header = () => {
             ))}
             <Link
               to="/randevu"
-              className="mt-4 px-4 py-3 bg-emerald-600 text-white rounded-xl text-lg font-semibold text-center hover:bg-emerald-700"
+              className="mt-4 px-4 py-3 bg-emerald-800 text-white rounded-xl text-lg font-semibold text-center hover:bg-emerald-900"
             >
               {t('nav.appointment')}
             </Link>

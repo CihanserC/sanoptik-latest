@@ -76,7 +76,7 @@ const BrandDetailPage = () => {
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link
                   to="/randevu"
-                  className="px-8 py-4 bg-emerald-600 text-white rounded-full font-semibold hover:bg-emerald-700 transition-colors text-center"
+                  className="px-8 py-4 bg-emerald-800 text-white rounded-full font-semibold hover:bg-emerald-900 transition-colors text-center"
                 >
                   {isEn ? `See ${brand.name} in Store` : `${brand.name} Mağazada Gör`}
                 </Link>
