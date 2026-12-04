@@ -28,7 +28,7 @@ const Header = () => {
   }, [mobileOpen]);
 
   const navClass = ({ isActive }) =>
-    `stamp-sm relative inline-flex items-center min-h-[2.75rem] px-1 text-[0.8125rem] transition-colors ${
+    `stamp-sm relative inline-flex items-center min-h-[2.75rem] px-1 text-[0.8125rem] whitespace-nowrap transition-colors ${
       isActive
         ? 'text-foil after:absolute after:left-1 after:right-1 after:bottom-1.5 after:h-[2px] after:bg-brass-light'
         : 'text-foil/75 hover:text-foil'
@@ -38,7 +38,7 @@ const Header = () => {
     <header className="shell stitch-x sticky top-0 z-50 shadow-[0_8px_20px_-12px_rgba(5,22,16,0.7)]">
       <div className="max-w-case mx-auto px-4 sm:px-6 lg:px-10">
         <div className="flex items-center justify-between gap-4 h-[4.75rem] pb-1">
-          <Link to="/" className="flex items-center gap-3 rounded-lg" aria-label="SAN Optik, ana sayfa">
+          <Link to="/" className="flex shrink-0 items-center gap-3 rounded-lg whitespace-nowrap" aria-label="SAN Optik, ana sayfa">
             <img src={logo} alt="" className="h-11 w-11 object-contain" width="44" height="44" />
             <span className="flex flex-col">
               <span className="stamp text-[1.375rem] text-foil leading-none">SAN OPTİK</span>
@@ -48,7 +48,7 @@ const Header = () => {
             </span>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-6" aria-label={isEn ? 'Main' : 'Ana menü'}>
+          <nav className="hidden xl:flex items-center gap-5" aria-label={isEn ? 'Main' : 'Ana menü'}>
             {NAV_LINKS.map((link) => (
               <NavLink key={link.path} to={link.path} className={navClass}>
                 {t(link.labelKey)}
@@ -56,10 +56,10 @@ const Header = () => {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <a
               href={`tel:${SITE.phoneRaw}`}
-              className="hidden xl:inline-flex items-center gap-2 min-h-[2.75rem] px-2 text-foil/85 hover:text-foil tnum"
+              className="hidden 2xl:inline-flex items-center gap-2 min-h-[2.75rem] px-2 whitespace-nowrap text-foil/85 hover:text-foil tnum"
             >
               <Phone className="w-4 h-4" aria-hidden="true" />
               {SITE.phone}
@@ -73,13 +73,13 @@ const Header = () => {
             >
               {t('lang.switch')}
             </button>
-            <Link to="/randevu" className="btn btn-foil hidden sm:inline-flex min-h-[2.75rem] px-4 text-[0.8125rem]">
+            <Link to="/randevu" className="btn btn-foil hidden sm:inline-flex min-h-[2.75rem] px-4 text-[0.8125rem] whitespace-nowrap">
               {t('nav.appointment')}
             </Link>
             <button
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
-              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-foil"
+              className="xl:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-foil"
               aria-label={mobileOpen ? (isEn ? 'Close menu' : 'Menüyü kapat') : isEn ? 'Open menu' : 'Menüyü aç'}
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
@@ -91,7 +91,7 @@ const Header = () => {
       </div>
 
       {mobileOpen && (
-        <div id="mobile-menu" className="lg:hidden fixed inset-x-0 top-[4.75rem] bottom-0 z-40 shell overflow-y-auto">
+        <div id="mobile-menu" className="xl:hidden fixed inset-x-0 top-[4.75rem] bottom-0 z-40 shell overflow-y-auto">
           <nav className="flex flex-col px-5 pt-4 pb-28" aria-label={isEn ? 'Mobile' : 'Mobil menü'}>
             {NAV_LINKS.map((link) => (
               <NavLink

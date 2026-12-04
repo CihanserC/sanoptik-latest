@@ -83,7 +83,7 @@ const HomePage = () => {
               <span className="rivet" />
               <span className="rivet" />
             </div>
-            <div className="cavity aspect-[2/1] sm:aspect-[16/9] lg:aspect-auto lg:h-full lg:min-h-[38rem] lg:max-h-[46rem] lg:w-[82%] lg:ml-auto">
+            <div className="cavity rounded-[1.5rem] sm:rounded-[2rem] aspect-[2/1] sm:aspect-[16/9] lg:aspect-auto lg:h-full lg:min-h-[38rem] lg:max-h-[46rem] lg:w-[82%] lg:ml-auto">
               {reducedMotion ? (
                 <img src={heroPoster} alt="" className="absolute inset-0 w-full h-full object-cover object-[72%_50%]" />
               ) : (
