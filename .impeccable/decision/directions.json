@@ -1,0 +1,48 @@
+{
+  "title": "SAN Optik — yeni görsel dünya",
+  "question": "Zar 'Kılıf ve Bez' yönünü atadı: her müşterinin dükkândan çıkarken yanında götürdüğü gözlük kılıfı ve silme bezi. Kabul edin, alternatifi seçin ya da yeniden atın.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Kılıf ve Bez",
+      "kicker": "THE ROLL",
+      "lineage": "Optikçinin verdiği sert gözlük kılıfı, astarı ve üzerinde dükkân adı basılı mikrofiber bez",
+      "thesis": "Site, gözlüğünüzle birlikte eve götürdüğünüz kılıf: dışı koyu yeşil, içi yumuşak, bezde dükkânın adresi yazılı.",
+      "palette": ["#0F3B2C", "#1E6B4A", "#DCE6DC", "#F4F6F1", "#B88A3E"],
+      "materials": ["mat şişe yeşili kılıf derisi, kör baskı (deboss) logo", "açık adaçayı keçe astar, dikiş çizgisi bölücüler", "gri-yeşil mikrofiber bez üzerinde tekrarlanan baskı şeridi"],
+      "viewport": "Üstte kılıf kapağı bandı: koyu yeşil, kör baskı SAN OPTİK, menü damga etiketleri. Altında açılmış kılıfın kapsül biçimli yuvasında hero videosu; solunda 'Çerçevenizi birlikte seçiyoruz' ve çalışan randevu seçici (gün + 30 dk saat çipleri → WhatsApp).",
+      "risk": "Doku abartılırsa eski usul skeuomorfik/kostüm görünür; malzeme renk, dikiş ve kör baskıyla sınırlı kalmalı.",
+      "raised": [
+        {"from": "Atkinson Hyperlegible", "raise": "Gövde metni az gören okurlar için tasarlanmış Atkinson Hyperlegible; damga başlıklar geniş Archivo Expanded."},
+        {"from": "Kapak açılışı", "raise": "İmza etkileşimi: yüklemede kılıf kapağı menteşeden açılır, yuva ortaya çıkar (azaltılmış hareket tercihinde statik)."},
+        {"from": "Bez", "raise": "Footer ve 'Bizi ziyaret edin' bölümü mikrofiber bez: adres, saat, telefon bezin kenarına basılmış gibi tekrar eder."}
+      ]
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "kicker": "IMPECCABLE’S PICK",
+      "label": "Çerçeve Duvarı",
+      "lineage": "Optik dükkânlarının keçe kaplı çerçeve tepsileri ve pirinç etiketli vitrin rafları",
+      "thesis": "Site, dükkânın çerçeve duvarı: her bölüm bir keçe tepsi, her marka bir pirinç etiket.",
+      "palette": ["#123D2E", "#2B5E47", "#C9A45C", "#EDEFE8"],
+      "materials": ["koyu yeşil keçe tepsi zemin", "pirinç etiket şeritleri", "cam raf çizgileri"],
+      "viewport": "Video, tepsi sıralarının ortasındaki büyük yuvada; markalar etiket şeritleri halinde altta akar, randevu seçici yan rafta.",
+      "risk": "Butik gözlükçü sitelerinin çoğunun vardığı yer; tanıdık ve güvenli ama ayırt edici değil."
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "buildPath": {"value": "code", "toggle": false},
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "Kategori standardı",
+    "thesis": "Yerel optik sitesi kalıbı, kusursuz işçilikle: beyaz zemin, yeşil vurgu, foto hero, kart ızgaraları.",
+    "palette": ["#FFFFFF", "#14231C", "#1E7A52"],
+    "materials": ["temiz ızgara", "ürün fotoğrafı"],
+    "viewport": "Ziyaretçinin beklediği düzen: video hero, başlık, iki buton, altında hizmet kartları.",
+    "risk": "Rakiplerden ayırt edilemez; tasarım gereği."
+  },
+  "steer": true
+}
