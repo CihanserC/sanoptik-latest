@@ -1,54 +1,57 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
-import { brands, featuredBrandSlugs } from '../data/brands';
-import SeeAllLink from './SeeAllLink';
+import { brands } from '../data/brands';
 
-const BrandsGrid = ({ featuredOnly = false, showTitle = true }) => {
-  const { t } = useLanguage();
-
-  const displayBrands = featuredOnly
-    ? brands.filter((b) => featuredBrandSlugs.includes(b.slug))
-    : brands;
+/**
+ * The whole range, on one wall: every brand the shop carries as a white label tile.
+ */
+const BrandsGrid = ({ showTitle = true }) => {
+  const { t, isEn } = useLanguage();
 
   return (
-    <section className={showTitle ? 'bg-emerald-800 py-16 px-4 sm:px-6 lg:px-20' : ''} id="markalar">
-      {showTitle && (
-        <h2 className="section-title text-center text-white mb-10">
-          {featuredOnly ? t('section.featuredBrands') : t('section.brands')}
-        </h2>
-      )}
+    <section className={showTitle ? 'bg-lining-soft py-20 lg:py-28' : 'bg-lining-soft py-12 lg:py-16'} id="markalar" aria-labelledby={showTitle ? 'brands-title' : undefined}>
+      <div className="max-w-case mx-auto px-4 sm:px-6 lg:px-10">
+        {showTitle && (
+          <div className="mb-10 lg:mb-12 grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end">
+            <h2 id="brands-title" className="stamp title text-shell lg:col-span-7">
+              {t('section.brands')}
+            </h2>
+            <p className="lg:col-span-5 text-lg text-ink-soft">
+              {isEn
+                ? `${brands.length} brands, original products only. Come in and try the frames on.`
+                : `${brands.length} marka, yalnızca orijinal ürün. Çerçeveleri mağazada deneyin.`}
+            </p>
+          </div>
+        )}
 
-      <div className={`grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 ${featuredOnly ? 'lg:grid-cols-4' : 'lg:grid-cols-5'} gap-6`}>
-        {displayBrands.map((brand) => (
-          <Link
-            key={brand.slug}
-            to={`/markalar/${brand.slug}`}
-            className="bg-white rounded-xl overflow-hidden flex flex-col h-44 ring-1 ring-black/5 transition-shadow hover:shadow-[0_8px_24px_rgba(0,0,0,0.25)] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-emerald-800"
-          >
-            <div className="flex-1 flex items-center justify-center px-2 pt-2 pb-1 min-h-0 overflow-hidden">
-              {brand.image ? (
-                <img
-                  src={brand.image}
-                  alt={brand.name}
-                  className="w-full h-full object-contain"
-                  style={{ transform: `scale(${brand.logoScale})` }}
-                  loading="lazy"
-                />
-              ) : (
-                <span className="text-emerald-800 font-bold">{brand.name}</span>
-              )}
-            </div>
-            <div className="bg-emerald-200 bg-opacity-90 py-2 px-3 flex-shrink-0">
-              <span className="text-emerald-900 font-semibold text-sm block text-center">
-                {brand.name}
-              </span>
-            </div>
-          </Link>
-        ))}
+        <ul className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-3">
+          {brands.map((brand) => (
+            <li key={brand.slug}>
+              <Link
+                to={`/markalar/${brand.slug}`}
+                className="group flex flex-col h-full rounded-[14px] bg-white shadow-[0_1px_2px_rgba(15,59,44,0.08)] transition-shadow hover:shadow-[0_0_0_2px_#0F3B2C,0_10px_24px_-12px_rgba(15,59,44,0.35)]"
+              >
+                <span className="flex-1 flex items-center justify-center h-20 sm:h-24 px-3 overflow-hidden">
+                  {brand.image ? (
+                    <img
+                      src={brand.image}
+                      alt=""
+                      className="max-w-[92%] max-h-full object-contain"
+                      style={{ transform: `scale(${Math.min(brand.logoScale, 1.15)})` }}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : null}
+                </span>
+                <span className="border-t border-dashed border-shell/20 px-2 py-1.5 text-center text-[0.8125rem] sm:text-[0.875rem] font-bold text-ink-soft group-hover:text-shell">
+                  {brand.name}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
-
-      {featuredOnly && <SeeAllLink to="/markalar" tone="dark">{t('cta.allBrands')}</SeeAllLink>}
     </section>
   );
 };

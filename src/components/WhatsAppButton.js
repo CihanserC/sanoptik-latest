@@ -23,13 +23,13 @@ const WhatsAppButton = () => {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={t('cta.whatsapp')}
-      className="hidden md:block fixed bottom-8 right-8 z-40 group focus:outline-none"
+      className="hidden md:flex fixed bottom-7 right-7 z-40 group items-center gap-3"
     >
-      <span className="relative flex h-[3.75rem] w-[3.75rem] items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_4px_14px_rgba(37,211,102,0.45)] transition-all duration-300 hover:scale-105 hover:bg-[#20BD5A] hover:shadow-[0_6px_20px_rgba(37,211,102,0.55)] focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2">
-        <WhatsAppIcon />
-      </span>
-      <span className="pointer-events-none absolute right-full top-1/2 mr-3 hidden -translate-y-1/2 whitespace-nowrap rounded-lg bg-white px-4 py-2 text-sm font-medium text-[#128C7E] opacity-0 shadow-lg transition-opacity duration-300 group-hover:opacity-100 md:block">
+      <span className="pointer-events-none stamp-sm text-[0.75rem] rounded-full bg-shell text-foil px-4 py-2 opacity-0 translate-x-2 transition duration-300 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100">
         {t('cta.whatsapp')}
+      </span>
+      <span className="flex h-[3.75rem] w-[3.75rem] items-center justify-center rounded-full bg-shell text-foil ring-2 ring-brass ring-offset-2 ring-offset-lining-soft shadow-[0_10px_24px_-10px_rgba(10,42,31,0.7)] transition-transform duration-300 group-hover:-translate-y-0.5">
+        <WhatsAppIcon />
       </span>
     </a>
   );

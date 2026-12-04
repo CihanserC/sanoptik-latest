@@ -1,50 +1,38 @@
-import React, { useState } from 'react';
-import SeeAllLink from './SeeAllLink';
-import { ChevronDown } from 'lucide-react';
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { Plus, ArrowRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { faqItems } from '../data/faq';
 
 const FAQ = ({ limit, showTitle = true }) => {
   const { t, isEn } = useLanguage();
-  const [openIndex, setOpenIndex] = useState(null);
   const items = limit ? faqItems.slice(0, limit) : faqItems;
 
   return (
-    <section className={showTitle ? 'py-16 bg-gray-50' : 'pt-12 pb-16 bg-white'} id="sss">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        {showTitle && (
-          <h2 className="section-title text-center mb-10">
-            {t('section.faq')}
-          </h2>
-        )}
-        <div className="space-y-3">
-          {items.map((item, index) => {
-            const isOpen = openIndex === index;
-            return (
-              <div key={index} className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-                <button
-                  type="button"
-                  onClick={() => setOpenIndex(isOpen ? null : index)}
-                  className="w-full flex items-center justify-between px-5 py-4 text-left font-medium text-gray-800 hover:bg-emerald-50 transition-colors focus:outline-none focus:bg-emerald-50"
-                  aria-expanded={isOpen}
-                >
-                  <span>{isEn ? item.questionEn : item.question}</span>
-                  <ChevronDown
-                    className={`w-5 h-5 text-emerald-600 flex-shrink-0 ml-3 transition-transform ${isOpen ? 'rotate-180' : ''}`}
-                  />
-                </button>
-                {isOpen && (
-                  <div className="px-5 pb-4 text-gray-600 leading-relaxed">
-                    {isEn ? item.answerEn : item.answer}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-        {limit && <SeeAllLink to="/sss">{t('cta.allQuestions')}</SeeAllLink>}
+    <div id="sss">
+      {showTitle && (
+        <h2 className="stamp title text-shell mb-8">{t('section.faq')}</h2>
+      )}
+      <div className="border-t-[1.5px] border-dashed border-shell/30">
+        {items.map((item, index) => (
+          <details key={index} className="group border-b-[1.5px] border-dashed border-shell/30">
+            <summary className="flex items-start justify-between gap-6 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden text-[1.125rem] font-bold text-ink hover:text-shell">
+              <span>{isEn ? item.questionEn : item.question}</span>
+              <span className="mt-0.5 shrink-0 inline-flex h-8 w-8 items-center justify-center rounded-full border-[1.5px] border-shell/40 text-shell transition-transform duration-300 group-open:rotate-45 group-open:bg-shell group-open:text-foil group-open:border-shell">
+                <Plus className="w-4 h-4" aria-hidden="true" />
+              </span>
+            </summary>
+            <p className="pb-6 pr-12 text-ink-soft measure">{isEn ? item.answerEn : item.answer}</p>
+          </details>
+        ))}
       </div>
-    </section>
+      {limit && (
+        <Link to="/sss" className="mt-6 inline-flex items-center gap-2 min-h-[2.75rem] link">
+          {t('cta.allQuestions')}
+          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+        </Link>
+      )}
+    </div>
   );
 };
 

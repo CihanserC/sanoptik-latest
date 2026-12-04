@@ -17,36 +17,26 @@ export const GoogleLogo = ({ className = 'h-6 w-6' }) => (
  * Real review text, rating or count may be added here only once the owner
  * has verified them against the live listing.
  */
-const GoogleReviews = ({ variant = 'dark', showTitle = true }) => {
+const GoogleReviews = () => {
   const { t } = useLanguage();
-  const isDark = variant === 'dark';
 
   return (
-    <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-      <div className="flex items-start gap-4 max-w-[46ch]">
-        <span className="mt-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white">
-          <GoogleLogo />
-        </span>
-        <div>
-          {showTitle && (
-            <h2 className={`section-title ${isDark ? 'text-white' : 'text-emerald-900'}`}>
-              {t('section.googleReviews')}
-            </h2>
-          )}
-          <p className={`mt-2 ${isDark ? 'text-emerald-50/85' : 'text-gray-700'}`}>{t('reviews.viaGoogle')}</p>
+    <div className="shell stitch rounded-[2rem] px-6 sm:px-10 py-8 sm:py-9">
+      <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div className="flex items-start gap-5 max-w-[52ch]">
+          <span className="mt-1 inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-foil">
+            <GoogleLogo />
+          </span>
+          <div>
+            <h2 className="stamp text-[1.375rem] sm:text-[1.625rem] text-foil">{t('section.googleReviews')}</h2>
+            <p className="mt-2 text-foil/85">{t('reviews.viaGoogle')}</p>
+          </div>
         </div>
+        <a href={SITE.googleReviewsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-foil shrink-0">
+          {t('cta.googleReviews')}
+          <ExternalLink className="w-4 h-4" aria-hidden="true" />
+        </a>
       </div>
-      <a
-        href={SITE.googleReviewsUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`inline-flex shrink-0 items-center justify-center gap-2 min-h-[3rem] px-6 rounded-full font-semibold transition-colors ${
-          isDark ? 'bg-white text-emerald-900 hover:bg-emerald-50' : 'bg-emerald-800 text-white hover:bg-emerald-900'
-        }`}
-      >
-        {t('cta.googleReviews')}
-        <ExternalLink className="w-4 h-4" aria-hidden="true" />
-      </a>
     </div>
   );
 };

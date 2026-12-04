@@ -44,23 +44,28 @@ const slugify = (name) =>
     .replace(/\s+/g, '-')
     .replace(/[^a-z0-9-]/g, '');
 
+// Brand origin (country the brand comes from). null = not yet verified, so it is not shown.
+// Unverified as of Dec 2026: Caretta, Goldberry, Rococo (confirm with the owner).
+const ORIGIN_EN = { ABD: 'the USA', İtalya: 'Italy', Türkiye: 'Turkey', Fransa: 'France', İngiltere: 'the UK', Almanya: 'Germany' };
+export const originLabel = (origin, isEn) => (isEn ? ORIGIN_EN[origin] || origin : origin);
+
 const brandMeta = [
   { name: 'Guess', category: 'fashion', origin: 'ABD', collections: ['optik', 'gunes'] },
-  { name: 'Rayban', category: 'premium', origin: 'İtalya', collections: ['optik', 'gunes', 'klasik'] },
+  { name: 'Rayban', category: 'premium', origin: 'ABD', collections: ['optik', 'gunes', 'klasik'] },
   { name: 'Vogue', category: 'fashion', origin: 'İtalya', collections: ['optik', 'gunes'] },
   { name: 'Furla', category: 'luxury', origin: 'İtalya', collections: ['optik', 'gunes'] },
   { name: 'Osse', category: 'everyday', origin: 'Türkiye', collections: ['optik', 'gunes'] },
-  { name: 'Mustang', category: 'sport', origin: 'ABD', collections: ['gunes', 'optik'] },
+  { name: 'Mustang', category: 'sport', origin: 'Almanya', collections: ['gunes', 'optik'] },
   { name: 'Hawk', category: 'sport', origin: 'Türkiye', collections: ['gunes', 'optik'] },
   { name: 'BenX', category: 'everyday', origin: 'Türkiye', collections: ['optik', 'cocuk'] },
-  { name: 'Tom Ford', category: 'luxury', origin: 'İtalya', collections: ['optik', 'gunes'] },
+  { name: 'Tom Ford', category: 'luxury', origin: 'ABD', collections: ['optik', 'gunes'] },
   { name: 'Police', category: 'fashion', origin: 'İtalya', collections: ['gunes', 'optik'] },
   { name: 'Lacoste', category: 'fashion', origin: 'Fransa', collections: ['gunes', 'optik'] },
   { name: 'Fisher Price', category: 'kids', origin: 'ABD', collections: ['cocuk'] },
   { name: 'Versace', category: 'luxury', origin: 'İtalya', collections: ['gunes', 'optik'] },
   { name: 'Burberry', category: 'luxury', origin: 'İngiltere', collections: ['gunes', 'optik'] },
-  { name: 'Caretta', category: 'everyday', origin: 'Türkiye', collections: ['optik', 'gunes'] },
-  { name: 'Goldberry', category: 'everyday', origin: 'Türkiye', collections: ['optik'] },
+  { name: 'Caretta', category: 'everyday', origin: null, collections: ['optik', 'gunes'] },
+  { name: 'Goldberry', category: 'everyday', origin: null, collections: ['optik'] },
   { name: 'Miu Miu', category: 'luxury', origin: 'İtalya', collections: ['gunes', 'optik'] },
   { name: 'Prada', category: 'luxury', origin: 'İtalya', collections: ['gunes', 'optik'] },
   { name: 'Dolce Gabbana', category: 'luxury', origin: 'İtalya', collections: ['gunes', 'optik'] },
@@ -70,7 +75,7 @@ const brandMeta = [
   { name: 'Titanflex', category: 'premium', origin: 'Almanya', collections: ['optik'] },
   { name: 'Fineline', category: 'everyday', origin: 'Almanya', collections: ['optik'] },
   { name: 'Eschbah', category: 'everyday', origin: 'Almanya', collections: ['optik'] },
-  { name: 'Rococo', category: 'fashion', origin: 'Türkiye', collections: ['optik', 'gunes'] },
+  { name: 'Rococo', category: 'fashion', origin: null, collections: ['optik', 'gunes'] },
   { name: 'Just Cavalli', category: 'fashion', origin: 'İtalya', collections: ['gunes', 'optik'] },
 ];
 
@@ -87,6 +92,8 @@ const COLLECTION_WORDS = {
 };
 const listCollections = (keys, lang) => keys.map((k) => COLLECTION_WORDS[lang][k] || k).join(', ');
 
+const TYPE_TR = { luxury: 'lüks', sport: 'spor', premium: 'şık', fashion: 'şık', everyday: 'şık', kids: 'şık' };
+
 export const brands = brandMeta.map(({ name: key, ...brand }) => {
   const name = DISPLAY_NAMES[key] || key;
   return {
@@ -95,10 +102,12 @@ export const brands = brandMeta.map(({ name: key, ...brand }) => {
     slug: slugify(key),
     image: getImage(key),
     logoScale: logoScaleMap[key] || 1.1,
-    description:
-      `${name}, ${brand.origin} kökenli ${brand.category === 'luxury' ? 'lüks' : brand.category === 'sport' ? 'spor' : 'şık'} bir gözlük markasıdır. SAN Optik mağazamızda ${listCollections(brand.collections, 'tr')} koleksiyonlarıyla hizmetinizdeyiz.`,
-    descriptionEn:
-      `${name} is a ${brand.category} eyewear brand from ${brand.origin}. Available at SAN Optik with ${listCollections(brand.collections, 'en')} collections.`,
+    description: brand.origin
+      ? `${name}, ${brand.origin} kökenli ${TYPE_TR[brand.category]} bir gözlük markasıdır. SAN Optik mağazamızda ${listCollections(brand.collections, 'tr')} koleksiyonlarıyla hizmetinizdeyiz.`
+      : `${name}, ${TYPE_TR[brand.category]} bir gözlük markasıdır. SAN Optik mağazamızda ${listCollections(brand.collections, 'tr')} koleksiyonlarıyla hizmetinizdeyiz.`,
+    descriptionEn: brand.origin
+      ? `${name} is a ${brand.category} eyewear brand from ${ORIGIN_EN[brand.origin]}. Available at SAN Optik with ${listCollections(brand.collections, 'en')} collections.`
+      : `${name} is a ${brand.category} eyewear brand. Available at SAN Optik with ${listCollections(brand.collections, 'en')} collections.`,
   };
 });
 

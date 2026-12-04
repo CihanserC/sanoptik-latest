@@ -65,9 +65,9 @@ export const services = [
     short: 'Yüz tipinize ve yaşam tarzınıza özel çerçeve danışmanlığı.',
     shortEn: 'Personalized frame consultation for your face and lifestyle.',
     description:
-      'Deneyimli ekibimiz, yüz şeklinize, cilt tonunuza ve yaşam tarzınıza göre en uygun çerçeveyi bulmanızda size rehberlik eder. Klasikten moderne, sportiften elegant modellere kadar geniş bir yelpaze sunuyoruz.',
+      'Yüz şeklinize, cilt tonunuza ve yaşam tarzınıza göre en uygun çerçeveyi birlikte buluyoruz. Klasikten moderne, sportiften elegant modellere kadar geniş bir yelpaze sunuyoruz.',
     descriptionEn:
-      'Our experienced team guides you to find the perfect frame based on your face shape, skin tone and lifestyle.',
+      'We help you find the right frame for your face shape, skin tone and lifestyle, trying them on together.',
     features: ['Yüz tipine göre öneri', 'Stil danışmanlığı', 'Geniş marka seçeneği', 'Çocuk koleksiyonları'],
     featuresEn: ['Advice for your face shape', 'Style consultation', 'Wide choice of brands', 'Kids collections'],
   },

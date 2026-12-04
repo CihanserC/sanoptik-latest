@@ -2,7 +2,6 @@ export const SITE = {
   name: 'SAN Optik',
   phone: '+90 534 567 98 08',
   phoneRaw: '905345679808',
-  email: 'info@sanoptik.com',
   address: 'Adalet, 1586/13. Sk. No:1C, 35530 Bayraklı/İzmir',
   hours: 'Pazartesi - Cumartesi: 09:00 - 19:30',
   hoursEn: 'Monday - Saturday: 09:00 - 7:30 PM',
@@ -28,6 +27,7 @@ export const SITE = {
 export const NAV_LINKS = [
   { path: '/hizmetler', labelKey: 'nav.services' },
   { path: '/markalar', labelKey: 'nav.brands' },
+  { path: '/cerceve-testi', labelKey: 'nav.quiz' },
   { path: '/hakkimizda', labelKey: 'nav.about' },
   { path: '/sss', labelKey: 'nav.faq' },
   { path: '/iletisim', labelKey: 'nav.contact' },

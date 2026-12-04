@@ -1,45 +1,38 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { BookOpen } from 'lucide-react';
-import SeeAllLink from './SeeAllLink';
+import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { blogPosts } from '../data/blog';
+
+export const formatPostDate = (iso, isEn) =>
+  new Date(iso).toLocaleDateString(isEn ? 'en-GB' : 'tr-TR', { year: 'numeric', month: 'long', day: 'numeric' });
 
 const BlogPreview = ({ limit = 3 }) => {
   const { t, isEn } = useLanguage();
   const posts = blogPosts.slice(0, limit);
 
   return (
-    <section className="py-16 blog-surface blog-reading" id="blog">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="section-title text-center mb-10">
-          {t('section.blog')}
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {posts.map((post) => (
-            <article key={post.slug} className="bg-white rounded-2xl border border-emerald-100 overflow-hidden hover:border-emerald-700 transition-colors">
-              <div className="p-6">
-                <p className="text-sm text-gray-600 mb-3">{post.readTime}</p>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
-                  {isEn ? post.titleEn : post.title}
-                </h3>
-                <p className="blog-body text-base mb-4 line-clamp-3">
-                  {isEn ? post.excerptEn : post.excerpt}
-                </p>
-                <Link
-                  to={`/blog/${post.slug}`}
-                  className="inline-flex items-center gap-1.5 text-emerald-800 font-semibold text-sm hover:underline"
-                >
-                  <BookOpen className="w-4 h-4" />
-                  {t('cta.readMore')}
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
-        <SeeAllLink to="/blog">{t('cta.allPosts')}</SeeAllLink>
-      </div>
-    </section>
+    <div id="blog">
+      <h2 className="stamp title text-shell mb-8">{t('section.blog')}</h2>
+      <ul className="insert divide-y-[1.5px] divide-dashed divide-shell/20 px-5 sm:px-6">
+        {posts.map((post) => (
+          <li key={post.slug}>
+            <Link to={`/blog/${post.slug}`} className="group block py-5">
+              <span className="block text-[0.9375rem] text-ink-soft tnum">
+                {formatPostDate(post.date, isEn)} · {post.readTime}
+              </span>
+              <span className="mt-1 block text-[1.125rem] font-bold text-ink group-hover:text-shell group-hover:underline">
+                {isEn ? post.titleEn : post.title}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <Link to="/blog" className="mt-6 inline-flex items-center gap-2 min-h-[2.75rem] link">
+        {t('cta.allPosts')}
+        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+      </Link>
+    </div>
   );
 };
 

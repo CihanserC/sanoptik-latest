@@ -1,35 +1,82 @@
+/* Faces: Archivo (variable width + weight) for the stamped/foil voice,
+   Atkinson Hyperlegible Next for reading, chosen for low-vision readers. */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url('./assets/fonts/archivo-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url('./assets/fonts/archivo-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('./assets/fonts/atkinson-hyperlegible-next-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('./assets/fonts/atkinson-hyperlegible-next-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Responsive Typography */
+:root {
+  --shell: #0f3b2c;
+  --shell-deep: #0a2a1f;
+  --lining: #e4ece2;
+  --lining-soft: #f2f5ef;
+  --ink: #13241c;
+  --brass: #b88a3e;
+  --brass-light: #d9b56e;
+  --brass-dark: #8a6528;
+  --ease-hinge: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 @layer base {
   html {
     font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+    scrollbar-color: #5c7a6b var(--lining);
   }
 
-  @screen sm {
-    html {
-      font-size: 16px;
+  body {
+    margin: 0;
+    overflow-x: clip;
+    background: var(--lining-soft);
+    color: var(--ink);
+    font-family: 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    caret-color: var(--shell);
+  }
+
+  @media (min-width: 1024px) {
+    body {
+      font-size: 1.125rem;
     }
-  }
-
-  @screen lg {
-    html {
-      font-size: 18px;
-    }
-  }
-
-  h1 {
-    @apply text-2xl sm:text-3xl lg:text-4xl font-bold;
-  }
-
-  h2 {
-    @apply text-xl sm:text-2xl lg:text-3xl font-semibold;
-  }
-
-  p {
-    @apply text-base sm:text-lg leading-relaxed;
   }
 
   h1, h2, h3 {
@@ -39,124 +86,413 @@
   p, li, dd {
     text-wrap: pretty;
   }
+
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1.5px;
+  }
+
+  ::selection {
+    background: var(--brass-light);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--brass-dark);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .shell :focus-visible,
+  .on-shell:focus-visible {
+    outline-color: var(--brass-light);
+  }
+
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--lining);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #5c7a6b;
+    border-radius: 999px;
+    border: 3px solid var(--lining);
+  }
+
+  input, select, textarea, button {
+    font: inherit;
+  }
 }
 
-/* Safe area insets for modern mobile browsers */
-:root {
-  --sat: env(safe-area-inset-top);
-  --sar: env(safe-area-inset-right);
-  --sab: env(safe-area-inset-bottom);
-  --sal: env(safe-area-inset-left);
+@layer components {
+  /* ---- The case: shell outside ---------------------------------------- */
+  .shell {
+    position: relative;
+    background-color: var(--shell);
+    background-image: linear-gradient(180deg, #144734 0%, var(--shell) 38%, var(--shell-deep) 100%);
+    color: #e9efe6;
+  }
+
+  /* The dashed seam that runs inside every shell edge. */
+  .stitch {
+    position: relative;
+  }
+  .stitch::after {
+    content: '';
+    position: absolute;
+    inset: 9px;
+    border: 1.5px dashed rgba(233, 239, 230, 0.32);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .stitch-x::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 9px;
+    border-bottom: 1.5px dashed rgba(233, 239, 230, 0.32);
+    pointer-events: none;
+  }
+  /* The lid's lower lip: seam on the sides and the curved bottom only. */
+  .stitch-lip::after {
+    content: '';
+    position: absolute;
+    inset: -2px 9px 9px 9px;
+    border: 1.5px dashed rgba(233, 239, 230, 0.32);
+    border-top: 0;
+    border-radius: 0 0 calc(2.75rem - 9px) calc(2.75rem - 9px);
+    pointer-events: none;
+  }
+  @media (max-width: 639px) {
+    .stitch-lip::after {
+      border-radius: 0 0 calc(2rem - 9px) calc(2rem - 9px);
+    }
+  }
+  /* Seam on lining: a sewn divider between pockets. */
+  .seam {
+    border: 0;
+    height: 0;
+    border-top: 1.5px dashed rgba(15, 59, 44, 0.28);
+  }
+
+  /* Stamped (foil) lettering: Archivo, expanded and set in capitals. */
+  .stamp {
+    font-family: 'Archivo', Arial, sans-serif;
+    font-stretch: 118%;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 1.02;
+  }
+  .stamp-sm {
+    font-family: 'Archivo', Arial, sans-serif;
+    font-stretch: 112%;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+  }
+
+  /* Blind deboss: the mark pressed into the green lid. Decorative only. */
+  .deboss {
+    color: #0c3326;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.09), 0 -1px 0 rgba(0, 0, 0, 0.45);
+  }
+
+  .display {
+    font-size: clamp(1.75rem, 1.05rem + 3vw, 3.5rem);
+  }
+  .title {
+    font-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.5rem);
+  }
+
+  /* ---- The case: lining inside ---------------------------------------- */
+  .lining {
+    background-color: var(--lining);
+  }
+
+  /* Capsule cavity: the hollow the glasses sit in. */
+  .cavity {
+    position: relative;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--shell-deep);
+    isolation: isolate;
+  }
+  .cavity::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 10px 24px rgba(5, 22, 16, 0.55), inset 0 -2px 0 rgba(255, 255, 255, 0.12);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* Brass rivet at the hinge. */
+  .rivet {
+    display: block;
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    background: radial-gradient(circle at 35% 30%, #f0d69a 0%, var(--brass) 55%, var(--brass-dark) 100%);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  }
+
+  /* The care card that comes folded inside the case. */
+  .insert {
+    background: #fbfcf9;
+    border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(15, 59, 44, 0.08), 0 10px 28px -12px rgba(15, 59, 44, 0.28);
+  }
+
+  /* ---- The cloth ------------------------------------------------------- */
+  .cloth {
+    background-color: #cbd6ce;
+    color: #13241c;
+  }
+  .cloth-band {
+    font-family: 'Archivo', Arial, sans-serif;
+    font-stretch: 112%;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    color: #2a4438;
+  }
+
+  /* ---- Controls -------------------------------------------------------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3.25rem;
+    padding: 0 1.5rem;
+    border-radius: 14px;
+    font-family: 'Archivo', Arial, sans-serif;
+    font-stretch: 108%;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: background-color 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s var(--ease-hinge);
+    text-decoration: none;
+  }
+  @media (max-width: 639px) {
+    .btn {
+      font-size: 0.875rem;
+      font-stretch: 100%;
+      padding: 0 1.125rem;
+    }
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-shell {
+    background: var(--shell);
+    color: #e9efe6;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 6px 16px -8px rgba(10, 42, 31, 0.6);
+  }
+  .btn-shell:hover {
+    background: #164a38;
+  }
+  .btn-shell:disabled {
+    background: #9fb1a6;
+    color: #f2f5ef;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+  .btn-foil {
+    background: #e9efe6;
+    color: var(--shell);
+    box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.5);
+  }
+  .btn-foil:hover {
+    background: #ffffff;
+  }
+  .btn-line {
+    border: 1.5px solid currentColor;
+  }
+  .btn-line:hover {
+    background: rgba(15, 59, 44, 0.07);
+  }
+  .shell .btn-line:hover {
+    background: rgba(233, 239, 230, 0.1);
+  }
+
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.625rem 0.875rem;
+    border-radius: 12px;
+    border: 1.5px solid #a9bbae;
+    background: #fbfcf9;
+    color: var(--ink);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--shell);
+    box-shadow: 0 0 0 3px rgba(184, 138, 62, 0.45);
+  }
+  .field[aria-invalid='true'] {
+    border-color: #a3341f;
+  }
+  .label {
+    display: block;
+    margin-bottom: 0.375rem;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    color: var(--ink);
+  }
+
+  /* Day/time chips for picking an appointment. */
+  .chip {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    min-width: 3.25rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: 12px;
+    background: #fbfcf9;
+    border: 1.5px solid #b8c7bc;
+    color: var(--ink);
+    font-family: 'Archivo', Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    cursor: pointer;
+  }
+  .chip:hover:not(:disabled) {
+    border-color: var(--shell);
+  }
+  .chip[aria-pressed='true'],
+  .chip[aria-checked='true'] {
+    background: var(--shell);
+    border-color: var(--brass);
+    color: #e9efe6;
+    box-shadow: inset 0 0 0 1px var(--brass);
+  }
+  .chip:disabled {
+    color: #8a9b91;
+    background: transparent;
+    border-style: dashed;
+    cursor: not-allowed;
+  }
+
+  .link {
+    color: var(--shell);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: rgba(15, 59, 44, 0.35);
+  }
+  .link:hover {
+    text-decoration-color: var(--shell);
+  }
+
+  .measure {
+    max-width: 68ch;
+  }
+
+  /* Figures (times, phone, dates) set in Archivo: Atkinson's slashed zero reads as Ø in times. */
+  .tnum {
+    font-family: 'Archivo', Arial, sans-serif;
+    font-stretch: 100%;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---- Reading (blog, privacy) ---------------------------------------- */
+  .prose-case {
+    font-size: 1.125rem;
+    line-height: 1.75;
+    color: var(--ink);
+  }
+  .prose-case > * + * {
+    margin-top: 1.15em;
+  }
+  .prose-case h2 {
+    font-family: 'Archivo', Arial, sans-serif;
+    font-stretch: 108%;
+    font-weight: 800;
+    font-size: 1.375rem;
+    line-height: 1.25;
+    margin-top: 2em;
+    color: var(--shell);
+  }
+  .prose-case h2 + * {
+    margin-top: 0.5em;
+  }
+  .prose-case ul {
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+  .prose-case li + li {
+    margin-top: 0.4em;
+  }
+  .prose-case li::marker {
+    color: var(--shell);
+  }
 }
 
-/* Smooth scrolling and touch handling */
-html {
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
-  touch-action: manipulation;
+/* ---- The hinge: the lid opens once on the home page ------------------- */
+@keyframes lid-open {
+  0% {
+    transform: perspective(1600px) rotateX(0deg);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(1600px) rotateX(-104deg);
+    opacity: 0;
+  }
+}
+@keyframes cavity-settle {
+  from {
+    transform: scale(1.06);
+    filter: brightness(0.6);
+  }
+  to {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+.lid-flap {
+  transform-origin: 50% 0%;
+  animation: lid-open 1.25s var(--ease-hinge) 0.35s forwards;
+  backface-visibility: hidden;
+}
+.cavity-media {
+  animation: cavity-settle 1.6s var(--ease-hinge) 0.45s both;
 }
 
-/* Prevent text size adjustment on orientation change */
-html {
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  margin: 0;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
-    'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-h1, h2, .font-display {
-  font-family: 'Playfair Display', Georgia, serif;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 .safe-bottom {
   padding-bottom: env(safe-area-inset-bottom, 0);
 }
 
-::selection {
-  background: #a7f3d0;
-  color: #022c22;
+.no-scrollbar {
+  scrollbar-width: none;
 }
-
-*:focus-visible {
-  outline: 2px solid #059669;
-  outline-offset: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* Prevent horizontal scroll */
-html, body {
-  overflow-x: hidden;
-  width: 100%;
-  position: relative;
-}
-
-body {
-  -webkit-overflow-scrolling: touch;
-}
-
-#root {
-  overflow-x: hidden;
-  position: relative;
-  width: 100%;
-}
-
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
-}
-
-@layer components {
-  /* One role for every homepage/section heading: Playfair, balanced, one size ramp. */
-  .section-title {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: clamp(1.875rem, 1.35rem + 1.6vw, 2.625rem);
-    font-weight: 600;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
-    text-wrap: balance;
-    color: #064e3b;
-  }
-
-  .blog-surface {
-    background-color: #f2f8f5;
-  }
-
-  .blog-reading {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  }
-
-  .blog-reading h1,
-  .blog-reading h2:not(.section-title),
-  .blog-reading h3 {
-    font-family: inherit;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-  }
-
-  .blog-body {
-    @apply text-gray-800;
-    font-size: 1.0625rem;
-    line-height: 1.8;
-  }
-
-  @screen sm {
-    .blog-body {
-      font-size: 1.125rem;
-    }
-  }
-
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

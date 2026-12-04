@@ -1,152 +1,139 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import { X } from 'lucide-react';
-import SeeAllLink from './SeeAllLink';
+import { Link } from 'react-router-dom';
+import { X, ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
-const importAll = (r) => {
-  const images = {};
-  r.keys().forEach((item) => {
-    images[item.replace('./', '')] = r(item);
-  });
-  return images;
+// Where the eyewear sits in each campaign image, so the tall capsule crop centres
+// on the glasses. Images whose wordmark spans the frame are zoomed from the top so
+// the lettering falls outside the capsule instead of being cut into fragments.
+const FOCUS = {
+  '1.webp': { pos: '46% 35%' },
+  '2.webp': { pos: '27% 35%' },
+  '3.webp': { pos: '49% 40%' },
+  '5.webp': { pos: '66% 30%' },
+  '6.webp': { pos: '52% 10%', zoom: 1.8 },
+  '7.webp': { pos: '62% 10%', zoom: 1.8 },
+  '8.webp': { pos: '38% 40%' },
+  '9.webp': { pos: '40% 35%' },
 };
+const gallery = require.context('../assets/Gallery', false, /\.(png|jpe?g|webp)$/);
+const galleryItems = gallery
+  .keys()
+  .sort()
+  .map((key) => ({ src: gallery(key), focus: FOCUS[key.replace('./', '')] || { pos: '50% 40%' } }));
 
-const galleryImages = importAll(require.context('../assets/Gallery', false, /\.(png|jpe?g|webp)$/));
-
-const galleryItems = Object.entries(galleryImages).map(([, src], i) => ({
-  id: i + 1,
-  src,
-}));
-
-const Lightbox = ({ item, alt, closeLabel, onClose }) => {
+const Lightbox = ({ index, count, src, alt, labels, onClose, onStep }) => {
   const closeRef = useRef(null);
 
   useEffect(() => {
     const previouslyFocused = document.activeElement;
     closeRef.current?.focus();
     document.body.style.overflow = 'hidden';
-
     const onKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
-      // Only one focusable control: keep focus on it.
-      if (e.key === 'Tab') {
-        e.preventDefault();
-        closeRef.current?.focus();
-      }
+      if (e.key === 'ArrowRight') onStep(1);
+      if (e.key === 'ArrowLeft') onStep(-1);
     };
     document.addEventListener('keydown', onKeyDown);
-
     return () => {
       document.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = '';
       previouslyFocused?.focus?.();
     };
-  }, [onClose]);
+  }, [onClose, onStep]);
+
+  const ctrl = 'inline-flex h-12 w-12 items-center justify-center rounded-full text-foil bg-shell/80 hover:bg-shell on-shell';
 
   return (
-    <div
-      className="fixed inset-0 z-[60] bg-black/90 flex items-center justify-center p-4"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-label={alt}
-    >
-      <button
-        ref={closeRef}
-        type="button"
-        onClick={onClose}
-        className="absolute top-4 right-4 inline-flex h-12 w-12 items-center justify-center rounded-full text-white hover:bg-white/10"
-        aria-label={closeLabel}
-      >
-        <X className="w-7 h-7" aria-hidden="true" />
+    <div className="fixed inset-0 z-[60] bg-shell-deep/95 flex items-center justify-center p-4" onClick={onClose} role="dialog" aria-modal="true" aria-label={alt}>
+      <img src={src} alt={alt} className="max-w-full max-h-[84vh] object-contain rounded-[14px]" onClick={(e) => e.stopPropagation()} />
+      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-4" onClick={(e) => e.stopPropagation()}>
+        <button type="button" className={ctrl} onClick={() => onStep(-1)} aria-label={labels.prev}>
+          <ChevronLeft className="w-6 h-6" aria-hidden="true" />
+        </button>
+        <span className="text-foil tnum min-w-[4rem] text-center">
+          {index + 1} / {count}
+        </span>
+        <button type="button" className={ctrl} onClick={() => onStep(1)} aria-label={labels.next}>
+          <ChevronRight className="w-6 h-6" aria-hidden="true" />
+        </button>
+      </div>
+      <button ref={closeRef} type="button" onClick={onClose} className={`absolute top-4 right-4 ${ctrl}`} aria-label={labels.close}>
+        <X className="w-6 h-6" aria-hidden="true" />
       </button>
-      <img
-        src={item.src}
-        alt={alt}
-        className="max-w-full max-h-[90vh] object-contain rounded-lg"
-        onClick={(e) => e.stopPropagation()}
-      />
     </div>
   );
 };
 
 /**
- * Collection highlights. The visitor chooses the image; nothing moves on its own.
+ * Brand campaign imagery (supplied by the brands, not photos of the shop),
+ * each set in a lens-shaped cavity.
  */
 const GalleryGrid = ({ limit, showTitle = true }) => {
   const { t, isEn } = useLanguage();
-  const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [open, setOpen] = useState(null);
   const items = limit ? galleryItems.slice(0, limit) : galleryItems;
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const closeLightbox = useCallback(() => setLightboxOpen(false), []);
+  const close = useCallback(() => setOpen(null), []);
+  const step = useCallback((d) => setOpen((i) => (i + d + items.length) % items.length), [items.length]);
 
   if (items.length === 0) return null;
-
-  const altFor = (index) =>
-    isEn ? `Brand campaign image ${index + 1}` : `Marka kampanya görseli ${index + 1}`;
-  const currentItem = items[currentIndex];
+  const altFor = (i) => (isEn ? `Brand campaign image ${i + 1}` : `Marka kampanya görseli ${i + 1}`);
 
   return (
-    <section className={showTitle ? 'py-16 bg-white' : ''} id="magaza">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className={showTitle ? 'bg-lining-soft pt-20 lg:pt-28 pb-6' : 'bg-lining-soft py-12 lg:py-16'} aria-labelledby={showTitle ? 'gallery-title' : undefined}>
+      <div className="max-w-case mx-auto px-4 sm:px-6 lg:px-10">
         {showTitle && (
-          <>
-            <h2 className="section-title text-center mb-4">
+          <div className="mb-10 grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end">
+            <h2 id="gallery-title" className="stamp title text-shell lg:col-span-6">
               {t('section.gallery')}
             </h2>
-            <p className="text-center text-gray-700 mb-10 max-w-2xl mx-auto">
-              {t('store.desc')}
-            </p>
-          </>
-        )}
-
-        <button
-          type="button"
-          onClick={() => setLightboxOpen(true)}
-          className="relative block w-full aspect-[16/10] md:aspect-[21/9] rounded-2xl overflow-hidden bg-emerald-950 shadow-lg focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
-          aria-label={isEn ? `Enlarge: ${altFor(currentIndex)}` : `Büyüt: ${altFor(currentIndex)}`}
-        >
-          <motion.img
-            key={currentItem.id}
-            src={currentItem.src}
-            alt={altFor(currentIndex)}
-            initial={prefersReducedMotion ? false : { opacity: 0.4 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-        </button>
-
-        {items.length > 1 && (
-          <div className="mt-4 flex flex-wrap gap-3" role="group" aria-label={t('section.gallery')}>
-            {items.map((item, index) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setCurrentIndex(index)}
-                aria-label={isEn ? `Show image ${index + 1}` : `${index + 1}. görseli göster`}
-                aria-pressed={index === currentIndex}
-                className={`w-24 h-16 rounded-lg overflow-hidden border-2 transition-[border-color,opacity] ${
-                  index === currentIndex ? 'border-emerald-700' : 'border-transparent opacity-70 hover:opacity-100'
-                }`}
-              >
-                <img src={item.src} alt="" className="w-full h-full object-cover" loading="lazy" />
-              </button>
-            ))}
+            <div className="lg:col-span-6 lg:justify-self-end flex flex-wrap items-center gap-x-6 gap-y-2">
+              <p className="text-ink-soft max-w-[44ch]">{t('store.desc')}</p>
+              {limit && (
+                <Link to="/magazamiz" className="inline-flex items-center gap-2 min-h-[2.75rem] link">
+                  {t('cta.allCollections')}
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+              )}
+            </div>
           </div>
         )}
 
-        {limit && <SeeAllLink to="/magazamiz">{t('cta.allCollections')}</SeeAllLink>}
+        <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+          {items.map(({ src, focus }, i) => (
+            <li key={src}>
+              <button
+                type="button"
+                onClick={() => setOpen(i)}
+                className="cavity group block w-full aspect-[3/5]"
+                aria-label={isEn ? `Enlarge: ${altFor(i)}` : `Büyüt: ${altFor(i)}`}
+              >
+                <img
+                  src={src}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  style={{
+                    objectPosition: focus.pos,
+                    ...(focus.zoom ? { transform: `scale(${focus.zoom})`, transformOrigin: focus.pos } : {}),
+                  }}
+                  className={`absolute inset-0 w-full h-full object-cover ${focus.zoom ? '' : 'transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]'}`}
+                />
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
 
-      {lightboxOpen && (
+      {open !== null && (
         <Lightbox
-          item={currentItem}
-          alt={altFor(currentIndex)}
-          closeLabel={isEn ? 'Close' : 'Kapat'}
-          onClose={closeLightbox}
+          index={open}
+          count={items.length}
+          src={items[open].src}
+          alt={altFor(open)}
+          labels={{ close: isEn ? 'Close' : 'Kapat', prev: isEn ? 'Previous image' : 'Önceki görsel', next: isEn ? 'Next image' : 'Sonraki görsel' }}
+          onClose={close}
+          onStep={step}
         />
       )}
     </section>
