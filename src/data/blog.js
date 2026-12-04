@@ -83,8 +83,8 @@ SAN Optik'te tüm güneş gözlüklerimiz orijinal ve UV korumalıdır.`,
 **Kare Yüz:** Yuvarlak ve oval çerçeveler keskin hatları yumuşatır.
 **Kalp Yüz:** Alt kısmı geniş çerçeveler alın bölgesini dengeler.
 
-Uzman optisyenlerimiz mağazamızda yüz analizinizi yaparak size en uygun modelleri önerir. Randevu almak için bizi arayın.`,
-    contentEn: `Round faces suit angular frames; oval faces suit most styles; square faces suit round frames; heart faces suit wider-bottom frames. Our opticians offer face analysis in store.`,
+Mağazamızda yüz şeklinize bakıp size uygun modelleri birlikte deniyoruz. Randevu almak için bizi arayın.`,
+    contentEn: `Round faces suit angular frames; oval faces suit most styles; square faces suit round frames; heart faces suit wider-bottom frames. Come in and we will try frames on together.`,
   },
 ];
 

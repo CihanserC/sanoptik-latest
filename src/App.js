@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { LanguageProvider } from './context/LanguageContext';
+import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
@@ -20,15 +20,27 @@ import BlogPostPage from './pages/BlogPostPage';
 import AppointmentPage from './pages/AppointmentPage';
 import PrivacyPage from './pages/PrivacyPage';
 
+const FrameQuizPage = lazy(() => import('./pages/FrameQuizPage'));
+
+const SkipLink = () => {
+  const { isEn } = useLanguage();
+  return (
+    <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] btn btn-shell">
+      {isEn ? 'Skip to content' : 'İçeriğe geç'}
+    </a>
+  );
+};
+
 function App() {
   return (
     <LanguageProvider>
       <Router>
         <LocalBusinessSchema />
-        <div className="relative overflow-x-hidden w-full">
-          <div className="min-h-screen flex flex-col pb-16 md:pb-0">
+        <div className="relative w-full">
+          <SkipLink />
+          <div className="min-h-screen flex flex-col pb-[3.75rem] md:pb-0">
             <Header />
-            <main className="flex-grow">
+            <main id="main" className="flex-grow">
               <Routes>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/hizmetler" element={<ServicesPage />} />
@@ -43,6 +55,14 @@ function App() {
                 <Route path="/blog/:slug" element={<BlogPostPage />} />
                 <Route path="/randevu" element={<AppointmentPage />} />
                 <Route path="/gizlilik" element={<PrivacyPage />} />
+                <Route
+                  path="/cerceve-testi"
+                  element={
+                    <Suspense fallback={<div className="min-h-[60vh]" />}>
+                      <FrameQuizPage />
+                    </Suspense>
+                  }
+                />
               </Routes>
             </main>
             <Footer />

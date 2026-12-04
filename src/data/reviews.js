@@ -1,3 +1,5 @@
+// PLACEHOLDER DATA - these are NOT real Google reviews and are not rendered anywhere.
+// Replace only with real reviews copied from the Google listing, with permission.
 export const googleReviews = [
   {
     name: 'Ayşe K.',

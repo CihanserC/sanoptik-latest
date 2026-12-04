@@ -1,47 +1,46 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Calendar, BookOpen } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { blogPosts } from '../data/blog';
 import PageHero from '../components/PageHero';
 import Breadcrumb from '../components/Breadcrumb';
+import { formatPostDate } from '../components/BlogPreview';
 
 const BlogPage = () => {
   const { t, isEn } = useLanguage();
-  usePageTitle(
-    isEn ? 'Blog' : 'Blog',
-    isEn ? 'Eye health tips and eyewear guides from SAN Optik.' : 'SAN Optik\'ten göz sağlığı ipuçları ve gözlük rehberleri.'
-  );
+  usePageTitle('Blog', isEn ? 'Eye health tips and eyewear guides from SAN Optik.' : 'SAN Optik\'ten göz sağlığı ipuçları ve gözlük rehberleri.');
 
   return (
     <>
       <Breadcrumb items={[{ label: t('nav.blog') }]} />
       <PageHero title={t('section.blog')} />
-      <section className="py-16 blog-surface blog-reading">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <section className="bg-lining-soft py-14 lg:py-20">
+        <ul className="max-w-4xl mx-auto px-4 sm:px-6 border-t-[1.5px] border-dashed border-shell/25">
           {blogPosts.map((post) => (
-            <article key={post.slug} className="bg-white/90 backdrop-blur-sm border border-emerald-100/60 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex items-center gap-2 text-xs text-gray-500 mb-3">
-                <Calendar className="w-3.5 h-3.5" />
-                <time dateTime={post.date}>
-                  {new Date(post.date).toLocaleDateString(isEn ? 'en-US' : 'tr-TR', { year: 'numeric', month: 'long', day: 'numeric' })}
-                </time>
-                <span>· {post.readTime}</span>
-              </div>
-              <h2 className="text-xl font-semibold text-gray-900 mb-2">
-                <Link to={`/blog/${post.slug}`} className="hover:text-emerald-600 transition-colors">
-                  {isEn ? post.titleEn : post.title}
-                </Link>
-              </h2>
-              <p className="blog-body mb-4">{isEn ? post.excerptEn : post.excerpt}</p>
-              <Link to={`/blog/${post.slug}`} className="inline-flex items-center gap-1.5 text-emerald-600 font-medium text-sm hover:underline">
-                <BookOpen className="w-4 h-4" />
-                {t('cta.readMore')}
-              </Link>
-            </article>
+            <li key={post.slug} className="border-b-[1.5px] border-dashed border-shell/25">
+              <article className="py-9 grid gap-3 sm:grid-cols-[11rem_1fr] sm:gap-8">
+                <p className="text-[0.9375rem] text-ink-soft tnum sm:pt-1.5">
+                  <time dateTime={post.date}>{formatPostDate(post.date, isEn)}</time>
+                  <span className="block">{post.readTime}</span>
+                </p>
+                <div>
+                  <h2 className="text-[1.5rem] lg:text-[1.75rem] leading-tight font-bold text-ink">
+                    <Link to={`/blog/${post.slug}`} className="hover:text-shell hover:underline decoration-2">
+                      {isEn ? post.titleEn : post.title}
+                    </Link>
+                  </h2>
+                  <p className="mt-3 text-ink-soft measure">{isEn ? post.excerptEn : post.excerpt}</p>
+                  <Link to={`/blog/${post.slug}`} className="mt-3 inline-flex items-center gap-2 min-h-[2.75rem] link" aria-hidden="true" tabIndex={-1}>
+                    {t('cta.readMore')}
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </article>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
     </>
   );

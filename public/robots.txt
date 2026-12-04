@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.sanoptik.com/sitemap.xml
+Sitemap: https://www.sanoptik.tr/sitemap.xml

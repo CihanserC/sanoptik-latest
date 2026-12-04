@@ -6,9 +6,9 @@ const LocalBusinessSchema = () => {
     '@context': 'https://schema.org',
     '@type': 'Optician',
     name: SITE.name,
-    image: 'https://www.sanoptik.com/logo192.png',
-    '@id': 'https://www.sanoptik.com',
-    url: 'https://www.sanoptik.com',
+    image: 'https://www.sanoptik.tr/logo192.png',
+    '@id': 'https://www.sanoptik.tr',
+    url: 'https://www.sanoptik.tr',
     telephone: SITE.phone,
     address: {
       '@type': 'PostalAddress',

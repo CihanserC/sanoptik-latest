@@ -1,136 +1,149 @@
-import React, { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
-import { Info } from 'lucide-react';
-import { motion } from 'framer-motion';
-import animationVideo2 from '../assets/animations/animation-2.mp4';
+import React, { useEffect, useRef, useState } from 'react';
+import { MapPin, Phone, Navigation } from 'lucide-react';
 import animationVideo3 from '../assets/animations/animation-3.mp4';
-import glassesImage from '../assets/Glasses2.png';
+import heroPoster from '../assets/hero-poster.webp';
+import logo from '../assets/logo.webp';
 import { useLanguage } from '../context/LanguageContext';
 import { usePageTitle } from '../hooks/usePageTitle';
-import QuickInfoBar from '../components/QuickInfoBar';
+import QuickAppointment from '../components/QuickAppointment';
+import HowItWorks from '../components/HowItWorks';
+import FrameQuizTeaser from '../components/FrameQuizTeaser';
 import ServicesGrid from '../components/ServicesGrid';
 import BrandsGrid from '../components/BrandsGrid';
-import HowItWorks from '../components/HowItWorks';
-import ReviewsSection from '../components/ReviewsSection';
+import VisitUs from '../components/VisitUs';
 import GalleryGrid from '../components/GalleryGrid';
-import BlogPreview from '../components/BlogPreview';
+import GoogleReviews from '../components/GoogleReviews';
 import FAQ from '../components/FAQ';
+import BlogPreview from '../components/BlogPreview';
+import { SITE } from '../data/site';
+import { useOpenStatus } from '../utils/openStatus';
+
+const usePrefersReducedMotion = () => {
+  const [reduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  return reduced;
+};
+
+/** The case lid that hinges open over the cavity once, on first load. */
+const LidFlap = ({ onDone }) => (
+  <div
+    className="lid-flap absolute inset-0 z-[3] rounded-[inherit] shell stitch flex flex-col items-center justify-center gap-4"
+    onAnimationEnd={onDone}
+    aria-hidden="true"
+  >
+    <img src={logo} alt="" className="w-20 h-20 object-contain opacity-30 mix-blend-luminosity" />
+    <span className="stamp deboss text-[2.25rem] sm:text-[2.75rem]">SAN OPTİK</span>
+  </div>
+);
 
 const HomePage = () => {
   const videoRef = useRef(null);
   const { t, isEn } = useLanguage();
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const openStatus = useOpenStatus(isEn);
+  const reducedMotion = usePrefersReducedMotion();
+  const [lidOpen, setLidOpen] = useState(reducedMotion);
 
   usePageTitle(
     null,
     isEn
-      ? 'SAN Optik - Eyewear store in Bayraklı, Izmir. World-famous brands, expert team.'
-      : 'SAN Optik - İzmir Bayraklı gözlük ve lens mağazası. Dünyaca ünlü markalar, uzman ekip.'
+      ? 'SAN Optik - Eyewear store in Bayraklı, Izmir. World-famous brands, one-to-one attention.'
+      : 'SAN Optik - İzmir Bayraklı gözlük ve lens mağazası. Dünyaca ünlü markalar, birebir ilgi.'
   );
 
   useEffect(() => {
-    if (videoRef.current && !prefersReducedMotion) {
-      videoRef.current.playbackRate = 0.5;
-    }
-  }, [prefersReducedMotion]);
+    if (videoRef.current && !reducedMotion) videoRef.current.playbackRate = 0.6;
+  }, [reducedMotion]);
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative w-full h-screen overflow-hidden font-sans bg-emerald-950">
-        {!prefersReducedMotion ? (
-          <video
-            ref={videoRef}
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="absolute inset-0 w-full h-full object-cover z-0"
-            aria-label="SAN Optik tanıtım videosu"
-          >
-            <source src={animationVideo3} type="video/mp4" />
-          </video>
-        ) : (
-          <img src={glassesImage} alt="" className="absolute inset-0 w-full h-full object-cover z-0" aria-hidden="true" />
-        )}
-        <div className="absolute inset-0 bg-emerald-950/40 z-10" />
-        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center text-white text-center px-4">
-          <motion.h1
-            initial={prefersReducedMotion ? false : { opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1 }}
-            className="font-sans text-5xl md:text-7xl font-bold tracking-tight"
-          >
-            SAN OPTİK
-          </motion.h1>
-          <motion.p
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.5 }}
-            className="mt-4 text-lg md:text-xl max-w-2xl"
-          >
-            {t('hero.subtitle')}
-          </motion.p>
-          <div className="mt-12 flex flex-col sm:flex-row gap-4">
-            <Link
-              to="/hizmetler"
-              className="px-10 py-5 bg-gradient-to-r from-emerald-400 to-emerald-600 border border-white/20 rounded-full text-white text-xl font-medium shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:scale-105 transition-transform"
-            >
-              {t('cta.explore')}
-            </Link>
-            <Link
-              to="/randevu"
-              className="px-10 py-5 bg-white/10 backdrop-blur border border-white/30 rounded-full text-white text-xl font-medium hover:bg-white/20 transition-colors"
-            >
-              {t('cta.appointment')}
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <QuickInfoBar />
-
-      {/* Intro */}
-      <section className="relative min-h-[60vh] bg-white">
-        <div className="absolute inset-0 z-0">
-          <img src={glassesImage} alt="Gözlük koleksiyonu" className="w-full h-full object-cover" loading="lazy" />
-          <div className="absolute inset-0 bg-black/30" />
-        </div>
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-          <div className="max-w-3xl text-white">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
-              {t('hero.tagline')}
-            </h2>
-            <p className="text-lg leading-relaxed mb-6">
-              {isEn
-                ? 'SAN Optik combines quality eyewear with style, offering a perfect shopping experience. With modern technology and our expert team, we help you make the right choice for your eye health.'
-                : 'San optik, kaliteli gözlükleri şıklıkla buluştururken her müşterisine mükemmel bir alışveriş deneyimi sunmayı amaçlar. Modern teknolojilerle donatılmış mağazamızda uzman ekibimiz eşliğinde en doğru seçimi yapmanıza yardımcı oluyoruz.'}
+      {/* The opened case: copy and the appointment card on the lining, the video in the cavity. */}
+      <section className="lining" aria-labelledby="home-title">
+        <div className="max-w-case mx-auto px-4 sm:px-6 lg:px-10 pt-6 sm:pt-10 lg:pt-12 pb-14 lg:pb-16 grid grid-cols-1 gap-y-7 gap-x-12 lg:grid-cols-12">
+          <div className="order-1 lg:order-none lg:col-span-6 lg:row-start-1 lg:pt-4">
+            <h1 id="home-title" className="stamp display text-shell">
+              {t('intro.title')}
+            </h1>
+            <p className="mt-4 sm:mt-5 text-lg sm:text-xl text-ink-soft max-w-[46ch]">{t('hero.subtitle')}</p>
+            <p className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[1rem]">
+              <span className="inline-flex items-center gap-2 font-bold text-ink">
+                <span
+                  className={`w-2.5 h-2.5 rounded-full ${openStatus.open ? 'bg-leaf shadow-[0_0_0_3px_rgba(30,107,74,0.2)]' : 'border-2 border-ink-soft'}`}
+                  aria-hidden="true"
+                />
+                {openStatus.label}
+              </span>
+              <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-ink-soft hover:text-shell hover:underline">
+                <MapPin className="w-4 h-4" aria-hidden="true" />
+                {isEn ? SITE.addressShortEn : SITE.addressShort}
+              </a>
             </p>
-            <Link to="/hakkimizda" className="inline-flex items-center gap-2 text-emerald-300 font-semibold hover:text-white transition-colors">
-              <Info className="w-4 h-4" />
-              {t('cta.details')}
-            </Link>
+          </div>
+
+          <div className="order-3 lg:order-none lg:col-start-7 lg:col-span-6 lg:row-start-1 lg:row-span-2 relative">
+            <div className="absolute left-1/2 lg:left-[59%] -translate-x-1/2 -top-1.5 z-[4] flex gap-16 sm:gap-24" aria-hidden="true">
+              <span className="rivet" />
+              <span className="rivet" />
+            </div>
+            <div className="cavity aspect-[2/1] sm:aspect-[16/9] lg:aspect-auto lg:h-full lg:min-h-[38rem] lg:max-h-[46rem] lg:w-[82%] lg:ml-auto">
+              {reducedMotion ? (
+                <img src={heroPoster} alt="" className="absolute inset-0 w-full h-full object-cover object-[72%_50%]" />
+              ) : (
+                <video
+                  ref={videoRef}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  poster={heroPoster}
+                  preload="auto"
+                  className="cavity-media absolute inset-0 w-full h-full object-cover object-[72%_50%]"
+                  aria-hidden="true"
+                >
+                  <source src={animationVideo3} type="video/mp4" />
+                </video>
+              )}
+              {!lidOpen && <LidFlap onDone={() => setLidOpen(true)} />}
+            </div>
+          </div>
+
+          <div className="order-2 lg:order-none lg:col-span-6 lg:row-start-2">
+            <QuickAppointment />
+            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1">
+              <a href={`tel:${SITE.phoneRaw}`} className="inline-flex items-center gap-2 min-h-[2.75rem] link">
+                <Phone className="w-4 h-4" aria-hidden="true" />
+                {isEn ? 'Or call' : 'Ya da arayın'} <span className="tnum">{SITE.phone}</span>
+              </a>
+              <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 min-h-[2.75rem] link">
+                <Navigation className="w-4 h-4" aria-hidden="true" />
+                {t('cta.directions')}
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      {!prefersReducedMotion && (
-        <section className="relative bg-white w-full" aria-hidden="true">
-          <video autoPlay loop muted playsInline className="w-full h-auto object-contain">
-            <source src={animationVideo2} type="video/mp4" />
-          </video>
-        </section>
-      )}
-
-      <ServicesGrid limit={6} />
-      <div className="bg-emerald-500 py-12 px-4 sm:px-6 lg:px-20">
-        <BrandsGrid featuredOnly showTitle />
-      </div>
       <HowItWorks />
-      <ReviewsSection />
+      <FrameQuizTeaser />
+      <ServicesGrid limit={6} />
+      <BrandsGrid />
+      <VisitUs />
       <GalleryGrid limit={4} />
-      <BlogPreview limit={3} />
-      <FAQ limit={4} />
+
+      <section className="bg-lining-soft py-10" aria-label={t('section.googleReviews')}>
+        <div className="max-w-case mx-auto px-4 sm:px-6 lg:px-10">
+          <GoogleReviews />
+        </div>
+      </section>
+
+      <section className="bg-lining-soft pb-20">
+        <div className="max-w-case mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <FAQ limit={4} />
+          </div>
+          <div className="lg:col-span-5">
+            <BlogPreview limit={3} />
+          </div>
+        </div>
+      </section>
     </>
   );
 };

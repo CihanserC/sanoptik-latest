@@ -1,0 +1,593 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T05:48:05+00:00",
+  "title": "Design System: SAN Optik",
+  "extensions": {
+    "colorMeta": {
+      "shell": {
+        "role": "primary",
+        "displayName": "Bottle-Green Shell",
+        "canonical": "oklch(31.7% 0.055 166.7)",
+        "tonalRamp": [
+          "#020e09",
+          "#132920",
+          "#29473b",
+          "#416757",
+          "#5f8877",
+          "#85a898",
+          "#b0ccbf",
+          "#e0f4eb"
+        ]
+      },
+      "shell-deep": {
+        "role": "primary",
+        "displayName": "Shell Deep",
+        "canonical": "oklch(25.8% 0.043 167.0)",
+        "tonalRamp": [
+          "#040e09",
+          "#172821",
+          "#2f453c",
+          "#486559",
+          "#668578",
+          "#8ba69a",
+          "#b4cac0",
+          "#e3f3ec"
+        ]
+      },
+      "shell-raised": {
+        "role": "primary",
+        "displayName": "Shell Raised",
+        "canonical": "oklch(36.9% 0.063 166.5)",
+        "tonalRamp": [
+          "#010f08",
+          "#0f2a20",
+          "#25483a",
+          "#3c6856",
+          "#5a8975",
+          "#81a998",
+          "#adcdbe",
+          "#ddf5ea"
+        ]
+      },
+      "shell-highlight": {
+        "role": "primary",
+        "displayName": "Shell Highlight",
+        "tonalRamp": [
+          "#020e09",
+          "#132920",
+          "#29473b",
+          "#416757",
+          "#5f8877",
+          "#85a898",
+          "#b0ccbf",
+          "#e0f4eb"
+        ]
+      },
+      "brass": {
+        "role": "secondary",
+        "displayName": "Hinge Brass",
+        "canonical": "oklch(66.3% 0.108 77.4)",
+        "tonalRamp": [
+          "#160700",
+          "#351f00",
+          "#573900",
+          "#7c5506",
+          "#9f752d",
+          "#bc985f",
+          "#ddbf92",
+          "#ffebca"
+        ]
+      },
+      "brass-light": {
+        "role": "secondary",
+        "displayName": "Polished Brass",
+        "canonical": "oklch(79.0% 0.099 83.4)",
+        "tonalRamp": [
+          "#140900",
+          "#322100",
+          "#533b02",
+          "#765815",
+          "#987835",
+          "#b69a65",
+          "#d8c196",
+          "#fdedcd"
+        ]
+      },
+      "brass-dark": {
+        "role": "secondary",
+        "displayName": "Aged Brass",
+        "canonical": "oklch(53.3% 0.091 76.9)",
+        "tonalRamp": [
+          "#150800",
+          "#332000",
+          "#543a0e",
+          "#775721",
+          "#9a763f",
+          "#b8996b",
+          "#d9c09b",
+          "#ffecd0"
+        ]
+      },
+      "leaf": {
+        "role": "tertiary",
+        "displayName": "Leaf",
+        "canonical": "oklch(47.2% 0.092 160.8)",
+        "tonalRamp": [
+          "#001006",
+          "#022c1b",
+          "#164b33",
+          "#2b6c4e",
+          "#4a8d6c",
+          "#75ad90",
+          "#a4d0b8",
+          "#d7f8e5"
+        ]
+      },
+      "error": {
+        "role": "tertiary",
+        "displayName": "Fired Brick",
+        "canonical": "oklch(48.6% 0.150 32.8)",
+        "tonalRamp": [
+          "#210000",
+          "#460b02",
+          "#6f2113",
+          "#9b3926",
+          "#c35843",
+          "#de816d",
+          "#fbae9d",
+          "#ffdfd2"
+        ]
+      },
+      "lining": {
+        "role": "neutral",
+        "displayName": "Sage Lining",
+        "canonical": "oklch(93.4% 0.016 139.4)",
+        "tonalRamp": [
+          "#0a0c09",
+          "#222521",
+          "#3d413b",
+          "#5a6058",
+          "#798077",
+          "#9aa099",
+          "#c1c6c0",
+          "#ecf0eb"
+        ]
+      },
+      "lining-soft": {
+        "role": "neutral",
+        "displayName": "Soft Lining",
+        "canonical": "oklch(96.6% 0.009 128.6)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#232422",
+          "#3f403d",
+          "#5c5e5a",
+          "#7c7e79",
+          "#9d9f9b",
+          "#c3c5c1",
+          "#eeefec"
+        ]
+      },
+      "lining-deep": {
+        "role": "neutral",
+        "displayName": "Deep Lining",
+        "canonical": "oklch(88.9% 0.021 140.9)",
+        "tonalRamp": [
+          "#090c08",
+          "#212620",
+          "#3b423a",
+          "#586056",
+          "#778075",
+          "#99a197",
+          "#c0c6be",
+          "#ebf0ea"
+        ]
+      },
+      "card-paper": {
+        "role": "neutral",
+        "displayName": "Card Paper",
+        "canonical": "oklch(98.9% 0.004 121.6)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#242423",
+          "#3f403e",
+          "#5d5e5c",
+          "#7d7e7b",
+          "#9e9f9c",
+          "#c4c4c2",
+          "#eeefed"
+        ]
+      },
+      "cloth": {
+        "role": "neutral",
+        "displayName": "Microfibre",
+        "canonical": "oklch(86.5% 0.016 154.4)",
+        "tonalRamp": [
+          "#090c0a",
+          "#202522",
+          "#3b423d",
+          "#58605a",
+          "#778079",
+          "#99a19b",
+          "#bfc6c1",
+          "#ebf0ec"
+        ]
+      },
+      "cloth-ink": {
+        "role": "neutral",
+        "displayName": "Cloth Print",
+        "canonical": "oklch(36.1% 0.038 163.8)",
+        "tonalRamp": [
+          "#050d09",
+          "#192821",
+          "#32453c",
+          "#4c6458",
+          "#6a8477",
+          "#8ea599",
+          "#b7c9c0",
+          "#e5f2eb"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(24.2% 0.028 163.1)",
+        "tonalRamp": [
+          "#070d0a",
+          "#1d2722",
+          "#36433d",
+          "#51625a",
+          "#708279",
+          "#93a39a",
+          "#bbc8c1",
+          "#e7f1ec"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "oklch(40.7% 0.030 163.0)",
+        "tonalRamp": [
+          "#060d09",
+          "#1c2721",
+          "#35443c",
+          "#506359",
+          "#6f8378",
+          "#92a39a",
+          "#bac8c1",
+          "#e7f1ec"
+        ]
+      },
+      "foil": {
+        "role": "neutral",
+        "displayName": "Foil",
+        "canonical": "oklch(94.5% 0.014 134.9)",
+        "tonalRamp": [
+          "#0a0c09",
+          "#222521",
+          "#3d413c",
+          "#5b5f58",
+          "#7a7f77",
+          "#9ca099",
+          "#c2c5c0",
+          "#edefeb"
+        ]
+      },
+      "field-stroke": {
+        "role": "neutral",
+        "displayName": "Field Stroke",
+        "tonalRamp": [
+          "#090c0a",
+          "#202522",
+          "#3b423d",
+          "#58605a",
+          "#778079",
+          "#99a19b",
+          "#bfc6c1",
+          "#ebf0ec"
+        ]
+      },
+      "chip-stroke": {
+        "role": "neutral",
+        "displayName": "Chip Stroke",
+        "tonalRamp": [
+          "#090c0a",
+          "#202522",
+          "#3b423d",
+          "#58605a",
+          "#778079",
+          "#99a19b",
+          "#bfc6c1",
+          "#ebf0ec"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display Stamp",
+        "purpose": "Page H1s: the home hook line on the lining and page-hero titles on the shell."
+      },
+      "headline": {
+        "displayName": "Headline Stamp",
+        "purpose": "Section H2s and the footer sign-off."
+      },
+      "title": {
+        "displayName": "Title Stamp",
+        "purpose": "Card and list-item titles (1.125-1.3125rem)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All running text; 1.125rem from 1024px. Measure 68ch."
+      },
+      "body-reading": {
+        "displayName": "Body Reading",
+        "purpose": "Blog and privacy prose."
+      },
+      "label": {
+        "displayName": "Stamped Label",
+        "purpose": "Nav items, footer column heads, sticky-bar labels, the today badge."
+      },
+      "button": {
+        "displayName": "Button Stamp",
+        "purpose": "All buttons; 0.875rem at normal width below 640px."
+      },
+      "band": {
+        "displayName": "Cloth Band",
+        "purpose": "Only the printed band on the footer cloth."
+      },
+      "figures": {
+        "displayName": "Figures",
+        "purpose": "Times, dates, phone numbers, chip numerals; avoids Atkinson's slashed zero."
+      }
+    },
+    "shadows": [
+      {
+        "name": "lid-drop",
+        "value": "0 8px 20px -12px rgba(5,22,16,0.7)",
+        "purpose": "Under the sticky header."
+      },
+      {
+        "name": "lid-drop-deep",
+        "value": "0 14px 30px -18px rgba(5,22,16,0.8)",
+        "purpose": "Under page heroes (the lid lip)."
+      },
+      {
+        "name": "insert-lift",
+        "value": "0 1px 2px rgba(15,59,44,0.08), 0 10px 28px -12px rgba(15,59,44,0.28)",
+        "purpose": "The care-card insert."
+      },
+      {
+        "name": "cavity-press",
+        "value": "inset 0 10px 24px rgba(5,22,16,0.55), inset 0 -2px 0 rgba(255,255,255,0.12)",
+        "purpose": "Inside every capsule cavity."
+      },
+      {
+        "name": "lining-press",
+        "value": "inset 0 8px 22px -10px rgba(10,42,31,0.35)",
+        "purpose": "Contact strip and map frame pressed into the lining."
+      },
+      {
+        "name": "button-weight",
+        "value": "inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px -8px rgba(10,42,31,0.6)",
+        "purpose": "Shell buttons."
+      },
+      {
+        "name": "whatsapp-float",
+        "value": "0 10px 24px -10px rgba(10,42,31,0.7)",
+        "purpose": "Floating WhatsApp button."
+      },
+      {
+        "name": "deboss",
+        "value": "text-shadow: 0 1px 0 rgba(255,255,255,0.09), 0 -1px 0 rgba(0,0,0,0.45)",
+        "purpose": "Blind-pressed SAN OPTİK on the lid flap; decorative only."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 3px solid #8A6528; outline-offset: 3px (#D9B56E on the shell)",
+        "purpose": "Every focusable element."
+      },
+      {
+        "name": "field-focus",
+        "value": "0 0 0 3px rgba(184,138,62,0.45)",
+        "purpose": "Field focus glow with Shell border."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-hinge",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The only easing curve for anything that opens, settles or presses."
+      },
+      {
+        "name": "lid-open",
+        "value": "1.25s ease-hinge 0.35s; perspective(1600px) rotateX(0 to -104deg), fade at the end",
+        "purpose": "Home lid flap hinging open from its top edge, once on load."
+      },
+      {
+        "name": "cavity-settle",
+        "value": "1.6s ease-hinge 0.45s; scale 1.06 to 1, brightness 0.6 to 1",
+        "purpose": "Hero media settling into the cavity as the lid opens."
+      },
+      {
+        "name": "state-transition",
+        "value": "0.2s",
+        "purpose": "Colour, border and shadow changes on controls (0.15s on chips)."
+      },
+      {
+        "name": "press",
+        "value": "translateY(1px) on :active",
+        "purpose": "Button press."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all animation and transition durations to 0.01ms; poster replaces video; lid starts open",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "320px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "case",
+        "value": "84rem (max content width)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Shell Button",
+      "kind": "button",
+      "refersTo": "button-shell",
+      "description": "Primary action on the lining or cloth: send the WhatsApp request, book.",
+      "html": "<button class=\"ds-btn-shell\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z\"/></svg>WhatsApp ile gönder</button>",
+      "css": ":host{--shell:#0f3b2c;--shell-deep:#0a2a1f;--lining:#e4ece2;--lining-soft:#f2f5ef;--ink:#13241c;--brass:#b88a3e;--brass-light:#d9b56e;--brass-dark:#8a6528;--ease-hinge:cubic-bezier(0.16,1,0.3,1);} .ds-btn-shell{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;font-family:Archivo,Arial,sans-serif;font-stretch:108%;font-weight:700;font-size:0.9375rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:0;transition:background-color .2s,color .2s,box-shadow .2s,transform .2s var(--ease-hinge,cubic-bezier(0.16,1,0.3,1));background:#0f3b2c;color:#e9efe6;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 16px -8px rgba(10,42,31,.6);} .ds-btn-shell:hover{background:#164a38;} .ds-btn-shell:active{transform:translateY(1px);} .ds-btn-shell:focus-visible{outline:3px solid var(--brass-dark,#8a6528);outline-offset:3px;} .ds-btn-shell:disabled{background:#9fb1a6;color:#f2f5ef;box-shadow:none;cursor:not-allowed;}"
+    },
+    {
+      "name": "Foil Button",
+      "kind": "button",
+      "refersTo": "button-foil",
+      "description": "Light-faced action on the shell: header and mobile-menu appointment button.",
+      "html": "<div class=\"ds-on-shell\"><a class=\"ds-btn-foil\" href=\"#\">Randevu al</a></div>",
+      "css": ":host{--shell:#0f3b2c;--shell-deep:#0a2a1f;--lining:#e4ece2;--lining-soft:#f2f5ef;--ink:#13241c;--brass:#b88a3e;--brass-light:#d9b56e;--brass-dark:#8a6528;--ease-hinge:cubic-bezier(0.16,1,0.3,1);} .ds-on-shell{background:linear-gradient(180deg,#144734 0%,#0f3b2c 38%,#0a2a1f 100%);padding:24px;border-radius:14px;} .ds-btn-foil{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;font-family:Archivo,Arial,sans-serif;font-stretch:108%;font-weight:700;font-size:0.9375rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:0;transition:background-color .2s,color .2s,box-shadow .2s,transform .2s var(--ease-hinge,cubic-bezier(0.16,1,0.3,1));background:#e9efe6;color:#0f3b2c;box-shadow:0 6px 16px -8px rgba(0,0,0,.5);} .ds-btn-foil:hover{background:#fff;} .ds-btn-foil:active{transform:translateY(1px);} .ds-btn-foil:focus-visible{outline:3px solid #d9b56e;outline-offset:3px;}"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Secondary action: call, directions.",
+      "html": "<a class=\"ds-btn-line\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z\"/></svg>Ara</a>",
+      "css": ":host{--shell:#0f3b2c;--shell-deep:#0a2a1f;--lining:#e4ece2;--lining-soft:#f2f5ef;--ink:#13241c;--brass:#b88a3e;--brass-light:#d9b56e;--brass-dark:#8a6528;--ease-hinge:cubic-bezier(0.16,1,0.3,1);} .ds-btn-line{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;font-family:Archivo,Arial,sans-serif;font-stretch:108%;font-weight:700;font-size:0.9375rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:0;transition:background-color .2s,color .2s,box-shadow .2s,transform .2s var(--ease-hinge,cubic-bezier(0.16,1,0.3,1));background:transparent;color:#0f3b2c;border:1.5px solid currentColor;} .ds-btn-line:hover{background:rgba(15,59,44,.07);} .ds-btn-line:active{transform:translateY(1px);} .ds-btn-line:focus-visible{outline:3px solid var(--brass-dark,#8a6528);outline-offset:3px;}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Text input and select on Card Paper; focus adds a brass glow.",
+      "html": "<label class=\"ds-label\" for=\"ds-f\">Adınız</label><input id=\"ds-f\" class=\"ds-field\" placeholder=\"Ayşe Yılmaz\">",
+      "css": ":host{--shell:#0f3b2c;--shell-deep:#0a2a1f;--lining:#e4ece2;--lining-soft:#f2f5ef;--ink:#13241c;--brass:#b88a3e;--brass-light:#d9b56e;--brass-dark:#8a6528;--ease-hinge:cubic-bezier(0.16,1,0.3,1);} .ds-label{display:block;margin-bottom:6px;font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif;font-weight:700;font-size:.9375rem;color:#13241c;} .ds-field{width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid #a9bbae;background:#fbfcf9;color:#13241c;font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif;font-size:1.0625rem;transition:border-color .2s,box-shadow .2s;} .ds-field:focus{outline:none;border-color:#0f3b2c;box-shadow:0 0 0 3px rgba(184,138,62,.45);} .ds-field[aria-invalid=true]{border-color:#a3341f;}"
+    },
+    {
+      "name": "Day and Time Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Appointment slot picker; the selected chip is the shell with a brass ring.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\"><span class=\"ds-wd\">Pzt</span><span class=\"ds-d\">8</span></button><button class=\"ds-chip\" aria-pressed=\"true\"><span class=\"ds-wd\">Sal</span><span class=\"ds-d\">9</span></button><button class=\"ds-chip\"><span class=\"ds-wd\">Çar</span><span class=\"ds-d\">10</span></button><button class=\"ds-chip\" disabled><span class=\"ds-wd\">Paz</span><span class=\"ds-d\">14</span></button></div>",
+      "css": ":host{--shell:#0f3b2c;--shell-deep:#0a2a1f;--lining:#e4ece2;--lining-soft:#f2f5ef;--ink:#13241c;--brass:#b88a3e;--brass-light:#d9b56e;--brass-dark:#8a6528;--ease-hinge:cubic-bezier(0.16,1,0.3,1);} .ds-chips{display:flex;gap:8px;} .ds-chip{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-height:48px;min-width:52px;padding:6px 12px;border-radius:12px;background:#fbfcf9;border:1.5px solid #b8c7bc;color:#13241c;font-family:Archivo,Arial,sans-serif;font-variant-numeric:tabular-nums;line-height:1.15;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s;} .ds-wd{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.025em;} .ds-d{font-size:1.0625rem;font-weight:700;} .ds-chip:hover:not(:disabled){border-color:#0f3b2c;} .ds-chip[aria-pressed=true]{background:#0f3b2c;border-color:#b88a3e;color:#e9efe6;box-shadow:inset 0 0 0 1px #b88a3e;} .ds-chip:disabled{color:#8a9b91;background:transparent;border-style:dashed;cursor:not-allowed;} .ds-chip:focus-visible{outline:3px solid var(--brass-dark,#8a6528);outline-offset:3px;border-radius:12px;}"
+    },
+    {
+      "name": "Lid Band Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "The sticky shell header with stamped labels; active link carries a brass underline.",
+      "html": "<nav class=\"ds-lid\"><span class=\"ds-mark\">SAN OPTİK</span><a class=\"ds-nav\" href=\"#\" aria-current=\"page\">Ana Sayfa</a><a class=\"ds-nav\" href=\"#\">Hizmetler</a><a class=\"ds-nav\" href=\"#\">Markalar</a><a class=\"ds-nav\" href=\"#\">İletişim</a></nav>",
+      "css": ":host{--shell:#0f3b2c;--shell-deep:#0a2a1f;--lining:#e4ece2;--lining-soft:#f2f5ef;--ink:#13241c;--brass:#b88a3e;--brass-light:#d9b56e;--brass-dark:#8a6528;--ease-hinge:cubic-bezier(0.16,1,0.3,1);} .ds-lid{position:relative;display:flex;align-items:center;gap:24px;padding:0 24px 4px;height:76px;background:linear-gradient(180deg,#144734 0%,#0f3b2c 38%,#0a2a1f 100%);box-shadow:0 8px 20px -12px rgba(5,22,16,.7);} .ds-lid::after{content:'';position:absolute;left:0;right:0;bottom:9px;border-bottom:1.5px dashed rgba(233,239,230,.32);pointer-events:none;} .ds-mark{font-family:Archivo,Arial,sans-serif;font-stretch:118%;font-weight:800;text-transform:uppercase;letter-spacing:0.01em;line-height:1.02;font-size:1.375rem;color:#e9efe6;margin-right:auto;} .ds-nav{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-family:Archivo,Arial,sans-serif;font-stretch:112%;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.8125rem;color:rgba(233,239,230,.75);text-decoration:none;transition:color .2s;} .ds-nav:hover{color:#e9efe6;} .ds-nav[aria-current=page]{color:#e9efe6;} .ds-nav[aria-current=page]::after{content:'';position:absolute;left:4px;right:4px;bottom:6px;height:2px;background:#d9b56e;} .ds-nav:focus-visible{outline:3px solid #d9b56e;outline-offset:3px;border-radius:6px;}"
+    },
+    {
+      "name": "Insert Card",
+      "kind": "card",
+      "refersTo": "insert-card",
+      "description": "The care card folded inside the case; holds the quick appointment form and the steps list.",
+      "html": "<div class=\"ds-insert\"><h3 class=\"ds-insert-t\">Randevu al</h3><p class=\"ds-insert-p\">Bir gün ve saat seçin, WhatsApp ile gönderin.</p></div>",
+      "css": ":host{--shell:#0f3b2c;--shell-deep:#0a2a1f;--lining:#e4ece2;--lining-soft:#f2f5ef;--ink:#13241c;--brass:#b88a3e;--brass-light:#d9b56e;--brass-dark:#8a6528;--ease-hinge:cubic-bezier(0.16,1,0.3,1);} .ds-insert{background:#fbfcf9;border-radius:14px;padding:20px;box-shadow:0 1px 2px rgba(15,59,44,.08),0 10px 28px -12px rgba(15,59,44,.28);max-width:28rem;} .ds-insert-t{font-family:Archivo,Arial,sans-serif;font-stretch:118%;font-weight:800;text-transform:uppercase;letter-spacing:0.01em;line-height:1.02;font-size:1.125rem;color:#0f3b2c;margin:0;} .ds-insert-p{margin:8px 0 0;font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif;font-size:1.0625rem;line-height:1.6;color:#3b4f45;}"
+    },
+    {
+      "name": "Capsule Cavity",
+      "kind": "custom",
+      "description": "The hollow the glasses sit in: media pressed into a capsule, brass rivets on the hinge.",
+      "html": "<div class=\"ds-cavity-wrap\"><span class=\"ds-rivets\"><span class=\"ds-rivet\"></span><span class=\"ds-rivet\"></span></span><div class=\"ds-cavity\"></div></div>",
+      "css": ":host{--shell:#0f3b2c;--shell-deep:#0a2a1f;--lining:#e4ece2;--lining-soft:#f2f5ef;--ink:#13241c;--brass:#b88a3e;--brass-light:#d9b56e;--brass-dark:#8a6528;--ease-hinge:cubic-bezier(0.16,1,0.3,1);} .ds-cavity-wrap{position:relative;padding:12px;background:#e4ece2;} .ds-rivets{position:absolute;left:50%;top:6px;transform:translateX(-50%);display:flex;gap:96px;z-index:3;} .ds-rivet{display:block;width:14px;height:14px;border-radius:999px;background:radial-gradient(circle at 35% 30%,#f0d69a 0%,#b88a3e 55%,#8a6528 100%);box-shadow:0 1px 2px rgba(0,0,0,.35);} .ds-cavity{position:relative;aspect-ratio:2/1;border-radius:999px;overflow:hidden;background:linear-gradient(135deg,#164a38,#0a2a1f);} .ds-cavity::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 10px 24px rgba(5,22,16,.55),inset 0 -2px 0 rgba(255,255,255,.12);}"
+    },
+    {
+      "name": "Shell Pocket with Stitch",
+      "kind": "custom",
+      "description": "A shell panel with the dashed seam 9px inside its edge and dashed-ruled rows.",
+      "html": "<section class=\"ds-pocket\"><h2 class=\"ds-pocket-t\">Hizmetlerimiz</h2><ul class=\"ds-rows\"><li>Göz ölçümü</li><li>Progresif cam</li></ul></section>",
+      "css": ":host{--shell:#0f3b2c;--shell-deep:#0a2a1f;--lining:#e4ece2;--lining-soft:#f2f5ef;--ink:#13241c;--brass:#b88a3e;--brass-light:#d9b56e;--brass-dark:#8a6528;--ease-hinge:cubic-bezier(0.16,1,0.3,1);} .ds-pocket{position:relative;border-radius:2rem;padding:48px 40px;background:linear-gradient(180deg,#144734 0%,#0f3b2c 38%,#0a2a1f 100%);color:#e9efe6;} .ds-pocket::after{content:'';position:absolute;inset:9px;border:1.5px dashed rgba(233,239,230,.32);border-radius:inherit;pointer-events:none;} .ds-pocket-t{font-family:Archivo,Arial,sans-serif;font-stretch:118%;font-weight:800;text-transform:uppercase;letter-spacing:0.01em;line-height:1.02;font-size:2rem;margin:0 0 24px;} .ds-rows{list-style:none;margin:0;padding:0;font-family:Archivo,Arial,sans-serif;font-stretch:118%;font-weight:800;text-transform:uppercase;font-size:1.1875rem;} .ds-rows li{padding:20px 0;border-bottom:1.5px dashed rgba(233,239,230,.25);} .ds-rows li:first-child{border-top:1.5px dashed rgba(233,239,230,.25);}"
+    },
+    {
+      "name": "Cloth Band",
+      "kind": "custom",
+      "description": "The printed band of the shop's name and address across the microfibre footer.",
+      "html": "<div class=\"ds-cloth\"><p class=\"ds-band\"><span>SAN OPTİK</span><i></i><span>Bayraklı · İzmir</span><i></i><span>SAN OPTİK</span><i></i><span>Gözleriniz bizim için değerli</span></p></div>",
+      "css": ":host{--shell:#0f3b2c;--shell-deep:#0a2a1f;--lining:#e4ece2;--lining-soft:#f2f5ef;--ink:#13241c;--brass:#b88a3e;--brass-light:#d9b56e;--brass-dark:#8a6528;--ease-hinge:cubic-bezier(0.16,1,0.3,1);} .ds-cloth{background:#cbd6ce;overflow:hidden;border-top:1px dashed rgba(42,68,56,.3);border-bottom:1px dashed rgba(42,68,56,.3);padding:10px 0;} .ds-band{display:flex;align-items:center;gap:24px;margin:0;white-space:nowrap;font-family:Archivo,Arial,sans-serif;font-stretch:112%;font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;color:#2a4438;} .ds-band i{display:inline-block;width:6px;height:6px;border-radius:999px;background:rgba(42,68,56,.5);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Kılıf ve Bez",
+    "overview": "The site is the case you take home with your glasses. Outside is a hard, matte bottle-green shell with its name pressed into it and a dashed seam sewn inside every edge. Open it and you are on a soft sage lining, where everything you read lives. The footer and the visit panel are the cloth that comes folded inside the case: grey-green, with the shop's address printed along a repeating band. One brass hinge holds it together and catches the light only where something is held, chosen, or in focus.\n\nDensity is calm and generous, made for neighbours in Bayraklı who are often older readers choosing progressive lenses. Body text runs large (17px, 18px from 1024px) in Atkinson Hyperlegible Next, picked for low-vision readers. Display type is Archivo at expanded width, uppercase, set as foil stamping on the green or as ink on the lining. Media sits in capsule cavities, the hollow the glasses rest in. Motion follows the case: a hinge, a settle, nothing bouncy.\n\nThis world replaces the earlier emerald-and-Playfair look. It refuses the category default of a video hero with a centred headline, two pill buttons, and a row of equal cards.",
+    "keyCharacteristics": [
+      "Two materials, never blended: green shell outside (header, page heroes, service pocket, sticky mobile bar), sage lining inside (reading and forms).",
+      "A 1.5px dashed seam inset 9px inside every shell edge; dashed seams also divide lists on the lining.",
+      "Expanded uppercase Archivo for anything stamped; Atkinson Hyperlegible Next for anything read.",
+      "Capsule cavities with an inner shadow hold photos and video.",
+      "Brass appears only on rivets, the active nav mark, the selected chip, the focus ring, text selection, and the WhatsApp button ring."
+    ],
+    "rules": [
+      {
+        "name": "The Brass Hinge Rule",
+        "body": "Brass is the case's hardware, not its paint. It appears only on rivets, the active nav underline (and active mobile nav label), the selected chip, the focus ring, text selection, and the WhatsApp button ring. Never as a fill, a heading colour, a hover on ordinary cards, or a decorative line.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Materials Rule",
+        "body": "A surface is either shell (green, foil text, dashed seam) or lining/cloth (sage, ink text). Do not tint the lining green or lighten the shell toward sage; the contrast between outside and inside is the world.",
+        "section": "colors"
+      },
+      {
+        "name": "The Live Status Rule",
+        "body": "Open is a filled Leaf dot; closed is an empty 2px Soft Ink ring (Foil ring on the shell). Status is never shown in red or brass.",
+        "section": "colors"
+      },
+      {
+        "name": "The Stamp And Read Rule",
+        "body": "Archivo for what is pressed into the case (headings, labels, buttons, figures); Atkinson for what is read. Never set a paragraph in Archivo or a heading in Atkinson.",
+        "section": "typography"
+      },
+      {
+        "name": "The Clear Zero Rule",
+        "body": "Times, dates and phone numbers are set in Archivo, because Atkinson's slashed zero reads as Ø in times like 10:00.",
+        "section": "typography"
+      },
+      {
+        "name": "The Pressed, Not Floating Rule",
+        "body": "Media and maps are pressed into a surface (inset shadow), never lifted off it. Only the insert card and shell elements cast an outer shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do put reading, forms and lists on the lining or cloth, and keep the shell for the lid, page heroes, pockets and the sticky bar.",
+      "Do run the 1.5px dashed seam 9px inside every shell edge, and use dashed seams rather than solid rules to divide rows.",
+      "Do put photos and video in capsule cavities with the inset press shadow.",
+      "Do set every heading, label, button and figure in expanded uppercase Archivo, and every paragraph in Atkinson Hyperlegible Next at 17px or larger.",
+      "Do keep brass to the six places named in the Brass Hinge Rule.",
+      "Do keep every target at least 44px and the focus ring at 3px Aged Brass (Polished Brass on the shell) with a 3px offset.",
+      "Do keep motion to the hinge curve `cubic-bezier(0.16, 1, 0.3, 1)`: open, settle, press. Nothing springs or bounces."
+    ],
+    "donts": [
+      "Don't bring back the emerald and Playfair look, or the video hero with a centred headline, two pills and a row of equal cards.",
+      "Don't use brass as a fill, heading colour, card hover ring or decorative rule.",
+      "Don't use neutral greys or pure black; every neutral in this world leans green.",
+      "Don't float media on drop shadows; cavities are pressed in.",
+      "Don't set times or phone numbers in Atkinson, where the slashed zero reads as Ø.",
+      "Don't show open or closed status in red or brass; use the Leaf dot and the empty ring."
+    ]
+  }
+}

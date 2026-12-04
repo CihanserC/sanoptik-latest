@@ -1,211 +1,63 @@
 import React, { useState } from 'react';
+import { ChevronDown } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { services } from '../data/services';
 import { buildAppointmentMessage, buildWhatsAppUrl } from '../utils/whatsapp';
+import { nextOpenDays, firstFreeSlot, dayParts } from '../utils/slots';
+import SlotPicker from './SlotPicker';
+import { WhatsAppIcon } from './WhatsAppButton';
 
-const OPEN_HOUR = 9;
-const CLOSE_HOUR = 19;
-const MINUTE_INTERVALS = ['00', '30'];
-
-const HOURS = Array.from({ length: CLOSE_HOUR - OPEN_HOUR + 1 }, (_, i) =>
-  String(OPEN_HOUR + i).padStart(2, '0')
-);
-
-const getMinutesForHour = (hour) => (hour === '19' ? ['00', '30'] : MINUTE_INTERVALS);
-
-const getTodayDate = () => {
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, '0');
-  const day = String(now.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-};
-
-const ChevronLeft = () => (
-  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-  </svg>
-);
-
-const ChevronRight = () => (
-  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-  </svg>
-);
-
-const TimeStepper = ({ value, onStep, ariaLabel }) => (
-  <div className="flex items-center h-10 border border-gray-200 rounded-lg bg-white overflow-hidden">
-    <button
-      type="button"
-      onClick={() => onStep(-1)}
-      aria-label={`${ariaLabel} decrease`}
-      className="h-full px-2 flex items-center justify-center text-gray-400 hover:text-emerald-600 hover:bg-emerald-50 transition-colors"
-    >
-      <ChevronLeft />
-    </button>
-    <span
-      aria-live="polite"
-      className="w-9 text-center text-base font-semibold text-emerald-700 tabular-nums select-none"
-    >
-      {value}
-    </span>
-    <button
-      type="button"
-      onClick={() => onStep(1)}
-      aria-label={`${ariaLabel} increase`}
-      className="h-full px-2 flex items-center justify-center text-gray-400 hover:text-emerald-600 hover:bg-emerald-50 transition-colors"
-    >
-      <ChevronRight />
-    </button>
-  </div>
-);
-
-const AppointmentForm = () => {
+/** Full appointment request: name, phone, day and slot, service, note → prefilled WhatsApp. */
+const AppointmentForm = ({ initialService = '' }) => {
   const { t, isEn } = useLanguage();
-  const [form, setForm] = useState({
-    name: '',
-    phone: '',
-    date: getTodayDate(),
-    time: '09:00',
-    service: '',
-    note: '',
+  const [slot, setSlot] = useState(() => {
+    const date = nextOpenDays(1)[0];
+    return { date, time: firstFreeSlot(date) };
   });
+  const [form, setForm] = useState({ name: '', phone: '', service: initialService, note: '' });
+  const [sentUrl, setSentUrl] = useState(null);
 
   const handleChange = (e) => {
+    setSentUrl(null);
     setForm({ ...form, [e.target.name]: e.target.value });
-  };
-
-  const defaultHour = String(OPEN_HOUR).padStart(2, '0');
-  const [selectedHour = defaultHour, selectedMinute = '00'] = form.time
-    ? form.time.split(':')
-    : [defaultHour, '00'];
-
-  const availableMinutes = getMinutesForHour(selectedHour);
-  const resolvedMinute = availableMinutes.includes(selectedMinute) ? selectedMinute : availableMinutes[0];
-
-  const handleHourChange = (hour) => {
-    const minutes = getMinutesForHour(hour);
-    const minute = minutes.includes(resolvedMinute) ? resolvedMinute : minutes[0];
-    setForm({ ...form, time: `${hour}:${minute}` });
-  };
-
-  const handleHourStep = (direction) => {
-    const hourIdx = HOURS.indexOf(selectedHour);
-    const nextHourIdx = hourIdx + direction;
-    if (nextHourIdx < 0 || nextHourIdx >= HOURS.length) return;
-    handleHourChange(HOURS[nextHourIdx]);
-  };
-
-  const handleMinuteStep = (direction) => {
-    const hourIdx = HOURS.indexOf(selectedHour);
-    const minutes = getMinutesForHour(selectedHour);
-    const minIdx = minutes.indexOf(resolvedMinute);
-    const nextMinIdx = minIdx + direction;
-
-    if (nextMinIdx >= minutes.length) {
-      if (hourIdx < HOURS.length - 1) {
-        const nextHour = HOURS[hourIdx + 1];
-        const nextMinutes = getMinutesForHour(nextHour);
-        setForm({ ...form, time: `${nextHour}:${nextMinutes[0]}` });
-      }
-      return;
-    }
-
-    if (nextMinIdx < 0) {
-      if (hourIdx > 0) {
-        const prevHour = HOURS[hourIdx - 1];
-        const prevMinutes = getMinutesForHour(prevHour);
-        setForm({ ...form, time: `${prevHour}:${prevMinutes[prevMinutes.length - 1]}` });
-      }
-      return;
-    }
-
-    setForm({ ...form, time: `${selectedHour}:${minutes[nextMinIdx]}` });
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const message = buildAppointmentMessage(form, isEn);
-    window.open(buildWhatsAppUrl(message), '_blank', 'noopener,noreferrer');
+    if (!slot.time) return;
+    const url = buildWhatsAppUrl(
+      buildAppointmentMessage({ ...form, date: dayParts(slot.date, isEn).long, time: slot.time }, isEn)
+    );
+    window.open(url, '_blank', 'noopener,noreferrer');
+    // With noopener most browsers return null even on success, so always show the link as a fallback.
+    setSentUrl(url);
   };
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white rounded-2xl shadow-lg p-5 md:p-6 space-y-3.5">
-      <div>
-        <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
-          {t('appointment.name')} *
-        </label>
-        <input
-          id="name"
-          name="name"
-          type="text"
-          required
-          value={form.name}
-          onChange={handleChange}
-          className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none"
-        />
-      </div>
-      <div>
-        <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">
-          {t('appointment.phone')} *
-        </label>
-        <input
-          id="phone"
-          name="phone"
-          type="tel"
-          required
-          value={form.phone}
-          onChange={handleChange}
-          className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none"
-        />
-      </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:items-end">
+    <form onSubmit={handleSubmit} className="insert p-5 sm:p-7 space-y-5">
+      <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="date" className="block text-sm font-medium text-gray-700 mb-1">
-            {t('appointment.date')} *
+          <label htmlFor="appt-name" className="label">
+            {t('appointment.name')}
           </label>
-          <input
-            id="date"
-            name="date"
-            type="date"
-            required
-            value={form.date}
-            onChange={handleChange}
-            className="w-full h-10 px-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none"
-          />
+          <input id="appt-name" name="name" type="text" required autoComplete="name" value={form.name} onChange={handleChange} className="field" />
         </div>
         <div>
-          <span className="block text-sm font-medium text-gray-700 mb-1">
-            {t('appointment.time')} *
-          </span>
-          <input type="hidden" name="time" value={form.time} required />
-          <div className="flex items-center gap-1.5 h-10">
-            <TimeStepper
-              value={selectedHour}
-              onStep={handleHourStep}
-              ariaLabel={isEn ? 'Hour' : 'Saat'}
-            />
-            <span className="text-gray-500 font-semibold text-base select-none">:</span>
-            <TimeStepper
-              value={resolvedMinute}
-              onStep={handleMinuteStep}
-              ariaLabel={isEn ? 'Minute' : 'Dakika'}
-            />
-          </div>
+          <label htmlFor="appt-phone" className="label">
+            {t('appointment.phone')}
+          </label>
+          <input id="appt-phone" name="phone" type="tel" required autoComplete="tel" inputMode="tel" value={form.phone} onChange={handleChange} className="field tnum" />
         </div>
       </div>
-      <div>
-        <label htmlFor="service" className="block text-sm font-medium text-gray-700 mb-1">
-          {t('appointment.service')} *
+
+      <SlotPicker value={slot} onChange={(v) => { setSlot(v); setSentUrl(null); }} isEn={isEn} idPrefix="appt" />
+      <p className="text-[0.9375rem] text-ink-soft">{t('appointment.hours')}</p>
+
+      <div className="relative">
+        <label htmlFor="appt-service" className="label">
+          {t('appointment.service')}
         </label>
-        <select
-          id="service"
-          name="service"
-          required
-          value={form.service}
-          onChange={handleChange}
-          className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none bg-white"
-        >
+        <select id="appt-service" name="service" required value={form.service} onChange={handleChange} className="field appearance-none pr-10">
           <option value="">{isEn ? 'Select a service' : 'Hizmet seçin'}</option>
           {services.map((s) => (
             <option key={s.slug} value={isEn ? s.titleEn : s.title}>
@@ -213,27 +65,33 @@ const AppointmentForm = () => {
             </option>
           ))}
         </select>
+        <ChevronDown className="pointer-events-none absolute right-3 bottom-3.5 w-5 h-5 text-ink-soft" aria-hidden="true" />
       </div>
+
       <div>
-        <label htmlFor="note" className="block text-sm font-medium text-gray-700 mb-1">
+        <label htmlFor="appt-note" className="label">
           {t('appointment.note')}
         </label>
-        <textarea
-          id="note"
-          name="note"
-          rows={2}
-          value={form.note}
-          onChange={handleChange}
-          className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none resize-none"
-        />
+        <textarea id="appt-note" name="note" rows={2} value={form.note} onChange={handleChange} className="field resize-y" />
       </div>
-      <p className="text-xs text-gray-500">{t('appointment.success')}</p>
-      <button
-        type="submit"
-        className="w-full py-2.5 bg-emerald-600 text-white rounded-lg font-semibold hover:bg-emerald-700 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
-      >
-        {t('cta.send')}
+
+      <hr className="seam" />
+      <p className="text-[0.9375rem] text-ink-soft">{t('appointment.hint')}</p>
+      <button type="submit" disabled={!slot.time} className="btn btn-shell w-full">
+        <WhatsAppIcon className="w-5 h-5" />
+        {t('appointment.submit')}
       </button>
+      {sentUrl && (
+        <div role="status" className="rounded-[12px] bg-lining p-4 text-[0.9375rem] text-ink">
+          <p className="font-bold">{t('appointment.success')}</p>
+          <p className="mt-1">
+            {t('appointment.notOpened')}{' '}
+            <a href={sentUrl} target="_blank" rel="noopener noreferrer" className="link">
+              {t('appointment.openWhatsapp')}
+            </a>
+          </p>
+        </div>
+      )}
     </form>
   );
 };

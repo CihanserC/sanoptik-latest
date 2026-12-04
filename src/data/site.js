@@ -2,10 +2,16 @@ export const SITE = {
   name: 'SAN Optik',
   phone: '+90 534 567 98 08',
   phoneRaw: '905345679808',
-  email: 'info@sanoptik.com',
   address: 'Adalet, 1586/13. Sk. No:1C, 35530 Bayraklı/İzmir',
   hours: 'Pazartesi - Cumartesi: 09:00 - 19:30',
   hoursEn: 'Monday - Saturday: 09:00 - 7:30 PM',
+  // Machine-readable hours (shop timezone). Sunday closed.
+  timeZone: 'Europe/Istanbul',
+  openDays: [1, 2, 3, 4, 5, 6],
+  opensAt: '09:00',
+  closesAt: '19:30',
+  addressShort: 'Adalet Mah., Bayraklı / İzmir',
+  addressShortEn: 'Adalet, Bayraklı / Izmir',
   instagram: 'https://www.instagram.com/san_optikk',
   mapsUrl: 'https://www.google.com/maps/dir/?api=1&destination=38.4526326,27.1799576',
   mapsEmbed:
@@ -19,12 +25,16 @@ export const SITE = {
 };
 
 export const NAV_LINKS = [
-  { path: '/', labelKey: 'nav.home' },
   { path: '/hizmetler', labelKey: 'nav.services' },
   { path: '/markalar', labelKey: 'nav.brands' },
-  { path: '/magazamiz', labelKey: 'nav.store' },
+  { path: '/cerceve-testi', labelKey: 'nav.quiz' },
   { path: '/hakkimizda', labelKey: 'nav.about' },
-  { path: '/blog', labelKey: 'nav.blog' },
   { path: '/sss', labelKey: 'nav.faq' },
   { path: '/iletisim', labelKey: 'nav.contact' },
+];
+
+export const FOOTER_LINKS = [
+  { path: '/magazamiz', labelKey: 'nav.store' },
+  { path: '/blog', labelKey: 'nav.blog' },
+  { path: '/randevu', labelKey: 'nav.appointment' },
 ];

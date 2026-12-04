@@ -4,6 +4,8 @@ import { usePageTitle } from '../hooks/usePageTitle';
 import PageHero from '../components/PageHero';
 import Breadcrumb from '../components/Breadcrumb';
 import ServicesGrid from '../components/ServicesGrid';
+import HowItWorks from '../components/HowItWorks';
+import ContactStrip from '../components/ContactStrip';
 
 const ServicesPage = () => {
   const { t, isEn } = useLanguage();
@@ -16,7 +18,9 @@ const ServicesPage = () => {
     <>
       <Breadcrumb items={[{ label: t('nav.services') }]} />
       <PageHero title={t('section.services')} subtitle={isEn ? 'Professional eyewear services for every need.' : 'Her ihtiyaca yönelik profesyonel optik hizmetler.'} />
-      <ServicesGrid showTitle={false} />
+      <ServicesGrid showTitle={false} detailed />
+      <HowItWorks />
+      <ContactStrip />
     </>
   );
 };
