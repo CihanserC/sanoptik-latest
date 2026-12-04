@@ -5,7 +5,7 @@ import { WhatsAppIcon } from '../WhatsAppButton';
 import { FaceShapeIcon, FrameIcon } from './shapes';
 import { FACE_SHAPES, FRAME_STYLES, AVOID_TEXT, findOption } from '../../data/frameQuiz';
 import { brands } from '../../data/brands';
-import { recommendFrames, recommendBrands } from '../../utils/frameRecommend';
+import { recommendFrames, recommendBrands, effectiveStyle } from '../../utils/frameRecommend';
 import { buildQuizResultMessage, buildWhatsAppUrl } from '../../utils/whatsapp';
 
 const QuizResult = ({ answers, fromCamera, alt, isEn, onRestart }) => {
@@ -14,7 +14,7 @@ const QuizResult = ({ answers, fromCamera, alt, isEn, onRestart }) => {
   const matches = recommendBrands(brands, answers);
   const name = (o) => (isEn ? o.nameEn : o.name);
   const usage = findOption('usage', answers.usage);
-  const style = findOption('style', answers.style);
+  const style = findOption('style', effectiveStyle(answers));
 
   const waUrl = buildWhatsAppUrl(
     buildQuizResultMessage(
@@ -43,7 +43,7 @@ const QuizResult = ({ answers, fromCamera, alt, isEn, onRestart }) => {
           )}
           <p className="mt-4 text-lg text-ink max-w-[52ch]">{isEn ? shape.whyEn : shape.why}</p>
         </div>
-        <div className="lg:col-span-5 flex justify-center lg:justify-end">
+        <div className="hidden sm:flex lg:col-span-5 justify-center lg:justify-end">
           <FaceShapeIcon shape={answers.face} className="w-28 sm:w-32 text-shell" />
         </div>
       </div>
@@ -56,6 +56,9 @@ const QuizResult = ({ answers, fromCamera, alt, isEn, onRestart }) => {
             <span>
               <span className="block font-bold text-[1.0625rem] text-ink">{name(FRAME_STYLES[f])}</span>
               {i === 0 && <span className="block text-[0.875rem] text-leaf font-bold">{isEn ? 'Best match' : 'En uygun'}</span>}
+              {FRAME_STYLES[f].note && (
+                <span className="block mt-1 text-[0.875rem] text-ink-soft">{isEn ? FRAME_STYLES[f].noteEn : FRAME_STYLES[f].note}</span>
+              )}
             </span>
           </li>
         ))}
@@ -67,7 +70,14 @@ const QuizResult = ({ answers, fromCamera, alt, isEn, onRestart }) => {
 
       {matches.length > 0 && (
         <>
-          <h3 className="mt-12 stamp text-[1.25rem] text-shell">{isEn ? 'Brands in our shop that fit' : 'Mağazamızda size uygun markalar'}</h3>
+          <h3 className="mt-12 stamp text-[1.25rem] text-shell">
+            {style ? (isEn ? 'Our brands for this style' : 'Bu tarza uygun markalarımız') : isEn ? 'Our brands for this use' : 'Bu kullanıma uygun markalarımız'}
+          </h3>
+          <p className="mt-2 text-ink-soft max-w-[60ch]">
+            {isEn
+              ? "Which of their models come in these shapes? We'll show you in the shop."
+              : 'Hangi modellerinde bu şekiller var, mağazada gösterelim.'}
+          </p>
           <ul className="mt-5 grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-3">
             {matches.map((brand) => (
               <li key={brand.slug}>

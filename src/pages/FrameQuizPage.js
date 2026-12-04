@@ -8,28 +8,35 @@ import OptionCards from '../components/quiz/OptionCards';
 import QuizResult from '../components/quiz/QuizResult';
 import { FaceShapeIcon } from '../components/quiz/shapes';
 import { FACE_SHAPES, FACE_ORDER, QUESTIONS } from '../data/frameQuiz';
+import { SKIPS_STYLE } from '../utils/frameRecommend';
 
 // The camera step pulls in MediaPipe; keep it out of everyone else's download.
 const FaceCamera = lazy(() => import('../components/quiz/FaceCamera'));
 
-const STEPS = ['face', ...QUESTIONS.map((q) => q.id)];
+// Sport and kids skip the style question, so the steps depend on the answers so far.
+const stepsFor = (answers) => ['face', ...QUESTIONS.map((q) => q.id).filter((id) => !(id === 'style' && SKIPS_STYLE.includes(answers.usage)))];
 const initial = { step: 'intro', answers: {}, fromCamera: false, alt: null };
 
 const reducer = (state, action) => {
   switch (action.type) {
     case 'go':
       return { ...state, step: action.step };
-    case 'answer':
-      return { ...state, answers: { ...state.answers, [action.id]: action.value }, ...(action.id === 'face' ? { fromCamera: false, alt: null } : {}) };
+    case 'answer': {
+      const answers = { ...state.answers, [action.id]: action.value };
+      // A style picked before switching to sport or kids would otherwise linger in the result.
+      if (action.id === 'usage' && SKIPS_STYLE.includes(action.value)) delete answers.style;
+      return { ...state, answers, ...(action.id === 'face' ? { fromCamera: false, alt: null } : {}) };
+    }
     case 'camera':
       return { ...state, step: 'face', answers: { ...state.answers, face: action.shape }, fromCamera: true, alt: action.alt };
     case 'next': {
-      const i = STEPS.indexOf(state.step);
-      return { ...state, step: STEPS[i + 1] || 'result' };
+      const steps = stepsFor(state.answers);
+      return { ...state, step: steps[steps.indexOf(state.step) + 1] || 'result' };
     }
     case 'back': {
-      const i = STEPS.indexOf(state.step);
-      return { ...state, step: i > 0 ? STEPS[i - 1] : 'intro' };
+      const steps = stepsFor(state.answers);
+      const i = steps.indexOf(state.step);
+      return { ...state, step: i > 0 ? steps[i - 1] : 'intro' };
     }
     case 'restart':
       return initial;
@@ -65,6 +72,7 @@ const FrameQuizPage = () => {
   }, [state.step]);
 
   const { step, answers } = state;
+  const STEPS = stepsFor(answers);
   const stepIndex = STEPS.indexOf(step);
   const question = QUESTIONS.find((q) => q.id === step);
   const tx = (o, key) => (isEn ? o[`${key}En`] : o[key]);
@@ -73,7 +81,7 @@ const FrameQuizPage = () => {
     value: key,
     label: tx(FACE_SHAPES[key], 'name'),
     desc: tx(FACE_SHAPES[key], 'desc'),
-    icon: <FaceShapeIcon shape={key} className="w-12 h-14" />,
+    icon: <FaceShapeIcon shape={key} className="w-14 h-[4.25rem]" />,
     badge: state.fromCamera && answers.face === key ? (isEn ? 'Estimate' : 'Tahmin') : null,
   }));
 
@@ -84,8 +92,8 @@ const FrameQuizPage = () => {
         title={isEn ? 'Which frame suits you?' : 'Hangi çerçeve size yakışır?'}
         subtitle={
           isEn
-            ? 'Four short steps: your face shape, then how and where you will wear them. You get frame shapes to try and the brands we carry that fit.'
-            : 'Dört kısa adım: önce yüz şekliniz, sonra gözlüğü nasıl kullanacağınız. Sonunda denemeniz gereken çerçeve şekillerini ve mağazamızdaki uygun markaları görürsünüz.'
+            ? 'Up to four short steps: your face shape, then how you will wear them. You get frame shapes to try and brands we carry that suit your style.'
+            : 'En fazla dört kısa adım: önce yüz şekliniz, sonra gözlüğü nasıl kullanacağınız. Sonunda denemeniz gereken çerçeve şekillerini ve tarzınıza uygun markalarımızı görürsünüz.'
         }
       />
 

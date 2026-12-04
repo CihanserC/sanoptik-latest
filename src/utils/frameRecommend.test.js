@@ -15,11 +15,27 @@ describe('recommendFrames', () => {
   test('metal preference pushes acetate-only frames back', () => {
     // square: round, oval, aviator, catEye; catEye is acetate only, aviator is metal
     expect(recommendFrames({ face: 'square', material: 'acetate' })).toEqual(['round', 'oval', 'catEye']);
-    expect(recommendFrames({ face: 'round', material: 'metal' })).toEqual(['rectangle', 'browline', 'wayfarer']);
+    expect(recommendFrames({ face: 'round', material: 'metal' })).toEqual(['rectangle', 'browline', 'geometric']);
   });
   test('never recommends the shape to avoid for that face', () => {
     expect(recommendFrames({ face: 'round' }, 9)).not.toContain('round');
     expect(recommendFrames({ face: 'square' }, 9)).not.toContain('square');
+  });
+  test('sport puts a wrap first', () => {
+    expect(recommendFrames({ face: 'square', usage: 'spor' })).toEqual(['wrap', 'round', 'oval']);
+  });
+  test('sun adds an oversized pair second, except for an oval face', () => {
+    expect(recommendFrames({ face: 'round', usage: 'gunes' })).toEqual(['rectangle', 'oversized', 'wayfarer']);
+    expect(recommendFrames({ face: 'oval', usage: 'gunes' }, 9)).not.toContain('oversized');
+  });
+  test('a bold style moves bold shapes that suit the face forward', () => {
+    expect(recommendFrames({ face: 'round', style: 'iddiali' })[0]).toBe('geometric');
+    expect(recommendFrames({ face: 'square', style: 'iddiali' })[0]).toBe('catEye');
+    // heart has no bold shape that suits it: order unchanged
+    expect(recommendFrames({ face: 'heart', style: 'iddiali' })).toEqual(recommendFrames({ face: 'heart' }));
+  });
+  test('style is ignored for sport and kids', () => {
+    expect(recommendFrames({ face: 'round', usage: 'cocuk', style: 'iddiali' })).toEqual(recommendFrames({ face: 'round', usage: 'cocuk' }));
   });
   test('unknown face gives nothing', () => {
     expect(recommendFrames({ face: 'x' })).toEqual([]);

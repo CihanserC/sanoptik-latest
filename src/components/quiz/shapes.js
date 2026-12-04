@@ -36,6 +36,8 @@ const LENS = {
   ),
   wayfarer: <path d="M5 11 L53 14 Q54 33 45 38 L16 38 Q8 36 5 11 Z" />,
   geometric: <path d="M15 9 L45 9 L55 25 L45 41 L15 41 L6 25 Z" />,
+  wrap: <path d="M2 18 Q4 8 30 10 Q54 11 56 18 Q55 34 40 37 Q18 40 8 32 Q3 27 2 18 Z" />,
+  oversized: <path d="M4 10 Q6 4 30 4 Q54 4 55 12 Q57 38 40 44 Q16 48 8 38 Q2 28 4 10 Z" />,
 };
 
 export const FrameIcon = ({ frame, className = '' }) => (

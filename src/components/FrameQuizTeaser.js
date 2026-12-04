@@ -18,8 +18,8 @@ const FrameQuizTeaser = () => {
             </h2>
             <p className="mt-4 text-lg text-foil/85 max-w-[46ch]">
               {isEn
-                ? 'Find your face shape, by hand or with your camera, and see which frames to try first. Four steps, about a minute.'
-                : 'Yüz şeklinizi kendiniz seçin ya da kamerayla bulun, önce hangi çerçeveleri denemeniz gerektiğini görün. Dört adım, yaklaşık bir dakika.'}
+                ? 'Find your face shape, by hand or with your camera, and see which frames to try first. Up to four steps, about a minute.'
+                : 'Yüz şeklinizi kendiniz seçin ya da kamerayla bulun, önce hangi çerçeveleri denemeniz gerektiğini görün. En fazla dört adım, yaklaşık bir dakika.'}
             </p>
             <Link to="/cerceve-testi" className="btn btn-foil mt-7">
               {isEn ? 'Take the quiz' : 'Testi çöz'}

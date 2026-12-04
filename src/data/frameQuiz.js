@@ -20,7 +20,7 @@ export const FACE_SHAPES = {
     descEn: 'Full cheeks, length and width about the same, soft jawline.',
     why: 'Köşeli ve yatay çizgili çerçeveler yuvarlak hatlara karşıtlık yaratır, yüzü daha uzun ve belirgin gösterir.',
     whyEn: 'Angular, horizontal frames contrast with soft curves and make the face look longer and more defined.',
-    frames: ['rectangle', 'wayfarer', 'square', 'browline'],
+    frames: ['rectangle', 'wayfarer', 'square', 'browline', 'geometric'],
     avoid: 'round',
   },
   square: {
@@ -77,6 +77,23 @@ export const FRAME_STYLES = {
   browline: { name: 'Kaş çerçeve', nameEn: 'Browline', metal: true, acetate: true },
   wayfarer: { name: 'Wayfarer', nameEn: 'Wayfarer', metal: false, acetate: true },
   geometric: { name: 'Geometrik', nameEn: 'Geometric', metal: true, acetate: true },
+  // Added by the use answer rather than the face shape; the note says why.
+  wrap: {
+    name: 'Sarmal spor',
+    nameEn: 'Sport wrap',
+    metal: false,
+    acetate: true,
+    note: 'Spor için: yüze oturur, kaymaz, yandan da korur.',
+    noteEn: 'For sport: sits close, stays put, shields the sides.',
+  },
+  oversized: {
+    name: 'Büyük güneş',
+    nameEn: 'Oversized sun',
+    metal: true,
+    acetate: true,
+    note: 'Güneş için: daha geniş cam, gözü daha iyi korur.',
+    noteEn: 'For sun: larger lenses cover and protect more.',
+  },
 };
 
 export const AVOID_TEXT = {
